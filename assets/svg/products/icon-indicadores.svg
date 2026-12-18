@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Ícone Indicadores">
+  <!-- Eixo Regulatório -->
+  <path d="M7 9V35C7 38.866 10.134 42 14 42H41" stroke="#144D80" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Colunas de Monitoramento -->
+  <rect x="14" y="25" width="5.6" height="10" rx="2" fill="#144D80"/>
+  <rect x="23" y="18" width="5.6" height="17" rx="2" fill="#144D80"/>
+  <rect x="32" y="11" width="5.6" height="24" rx="2" fill="#1D6FB8"/>
+  <!-- Nó de Aferição / Meta -->
+  <circle cx="16.8" cy="15" r="3.4" fill="#1D6FB8"/>
+</svg>

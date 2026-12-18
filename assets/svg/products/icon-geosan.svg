@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Ícone GeoSAN">
+  <!-- Pino Cartográfico Técnico -->
+  <path d="M24 6C16.8203 6 11 11.8203 11 19C11 28.2 24 38 24 38C24 38 37 28.2 37 19C37 11.8203 31.1797 6 24 6Z" stroke="#144D80" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Base Territorial / Malha das RDs -->
+  <path d="M10 42H38" stroke="#1D6FB8" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Nó Georreferenciado -->
+  <circle cx="24" cy="19" r="4.2" fill="#1D6FB8"/>
+</svg>

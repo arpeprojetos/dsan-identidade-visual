@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 64" width="445" height="64" fill="none" role="img" aria-label="DSAN · GEDI — Gerência de Desenvolvimento e Informações Estratégicas">
+  <g transform="translate(8, 8)">
+    <path d="M26 6H15C10.0294 6 6 10.0294 6 15V33C6 37.9706 10.0294 42 15 42H33C37.9706 42 42 37.9706 42 33V22" stroke="#144D80" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 25C19.5 25 19.5 17 25 17H29" stroke="#1D6FB8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 33H20C25.5 33 25.5 25 31 25H34" stroke="#1D6FB8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="12" r="4" fill="#1D6FB8"/>
+  </g>
+  <text x="68" y="33" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="#144D80">DSAN</text>
+  <line x1="138" y1="15" x2="138" y2="36" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="148" y="33" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.02em" fill="#1D6FB8">GEDI</text>
+  <text x="69" y="50" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748B">Gerência de Desenvolvimento e Informações Estratégicas · ARPE</text>
+</svg>

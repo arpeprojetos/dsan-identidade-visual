@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" fill="none" role="img" aria-label="GeoSAN — DSAN · ARPE">
+  <g transform="translate(8, 8)">
+    <path d="M24 6C16.8203 6 11 11.8203 11 19C11 28.2 24 38 24 38C24 38 37 28.2 37 19C37 11.8203 31.1797 6 24 6Z" stroke="#144D80" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M10 42H38" stroke="#1D6FB8" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="24" cy="19" r="4.2" fill="#1D6FB8"/>
+  </g>
+  <text x="66" y="34" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.03em" fill="#144D80">Geo<tspan fill="#1D6FB8">SAN</tspan></text>
+  <text x="67" y="50" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#64748B">DSAN · ARPE</text>
+</svg>

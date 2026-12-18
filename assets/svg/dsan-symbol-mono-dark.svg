@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Símbolo DSAN — Monocromático Positivo (P&amp;B)">
+  <path d="M26 6H15C10.0294 6 6 10.0294 6 15V33C6 37.9706 10.0294 42 15 42H33C37.9706 42 42 37.9706 42 33V22" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 25C19.5 25 19.5 17 25 17H29" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 33H20C25.5 33 25.5 25 31 25H34" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="12" r="4" fill="#0F172A"/>
+</svg>

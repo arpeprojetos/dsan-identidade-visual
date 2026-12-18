@@ -1,0 +1,1473 @@
+@layer reset, base, theme, components, utilities;
+
+@layer reset {
+  html, body, div, span, header, nav, main, section, article, aside, footer,
+  h1, h2, h3, h4, p, ul, ol, li, dl, dt, dd, figure, figcaption,
+  table, caption, thead, tbody, tr, th, td,
+  form, fieldset, legend, label, input, select, button, code, pre {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul, ol {
+    list-style: none;
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  svg[hidden],
+  [hidden]:not([hidden="until-found"]) {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 6.75rem;
+    font-family: var(--dsan-font-sans);
+    background-color: var(--dsan-bg);
+    color: var(--dsan-text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-block-size: 100dvh;
+    background-color: var(--dsan-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dsan-brand);
+    outline-offset: 2px;
+  }
+
+  code, .mono {
+    font-family: var(--dsan-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* ==========================================================================
+   * APP SHELL INSTITUCIONAL (BARRA SUPERIOR ESCURA — PADRÃO DSAN)
+   * ========================================================================== */
+  .dsan-topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: var(--dsan-topbar-height);
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    background-color: var(--dsan-navy-950);
+    color: var(--dsan-text-on-dark);
+    border-block-end: 1px solid var(--dsan-navy-800);
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .topbar-mark {
+    flex: none;
+    inline-size: 2rem;
+    block-size: 2rem;
+    --mark-primary: #FFFFFF;
+    --mark-accent: #60A5FA;
+  }
+
+  .topbar-titles {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .topbar-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+
+  .topbar-title .accent {
+    color: #60A5FA;
+  }
+
+  .topbar-divider {
+    color: #334155;
+    user-select: none;
+  }
+
+  .topbar-endorsement {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--dsan-text-on-dark-muted);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .badge-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--dsan-radius-xs);
+    background-color: var(--dsan-navy-900);
+    border: 1px solid var(--dsan-navy-800);
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    color: #93C5FD;
+  }
+
+  /* Barra secundária de navegação de seções do Brandbook */
+  .section-subnav {
+    position: sticky;
+    inset-block-start: var(--dsan-topbar-height);
+    z-index: 35;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-block-end: 1px solid var(--dsan-border);
+  }
+
+  .section-subnav-inner {
+    max-inline-size: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .section-subnav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subnav-link {
+    flex: none;
+    white-space: nowrap;
+    padding-block: 0.75rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dsan-text-secondary);
+    border-block-end: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: var(--dsan-brand-deep);
+    }
+
+    &.is-active {
+      color: var(--dsan-brand);
+      font-weight: 600;
+      border-block-end-color: var(--dsan-brand);
+    }
+  }
+
+  /* ==========================================================================
+   * CONTAINER PRINCIPAL & CABEÇALHO HERO
+   * ========================================================================== */
+  .page-container {
+    max-inline-size: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+    padding-block: 2.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.25rem;
+  }
+
+  .hero-banner {
+    background-color: var(--dsan-surface);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-md);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: var(--dsan-shadow-xs);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 920px) {
+    .hero-banner {
+      grid-template-columns: 1.45fr 1fr;
+      align-items: center;
+    }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--dsan-brand);
+    background-color: var(--dsan-brand-soft);
+    border: 1px solid var(--dsan-brand-border);
+    padding-block: 0.25rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--dsan-radius-xs);
+    margin-block-end: 0.875rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    color: var(--dsan-text);
+    margin-block-end: 0.75rem;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+    color: var(--dsan-text-secondary);
+    max-inline-size: 62ch;
+    margin-block-end: 1.25rem;
+  }
+
+  .hero-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding-block: 0.35rem;
+    padding-inline: 0.75rem;
+    background-color: var(--dsan-surface-muted);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-xs);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dsan-text-secondary);
+  }
+
+  .hero-card-preview {
+    background-color: var(--dsan-navy-950);
+    color: #FFFFFF;
+    border-radius: var(--dsan-radius-md);
+    padding: 1.75rem;
+    border: 1px solid var(--dsan-navy-800);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .hero-lockup-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-lockup-mark {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    flex: none;
+    --mark-primary: #FFFFFF;
+    --mark-accent: #60A5FA;
+  }
+
+  .hero-product-mini-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--dsan-navy-800);
+  }
+
+  .mini-prod-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.35rem;
+    border-radius: var(--dsan-radius-sm);
+    background-color: var(--dsan-navy-900);
+    border: 1px solid var(--dsan-navy-800);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #E2E8F0;
+  }
+
+  .mini-prod-chip svg {
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    --mark-primary: #FFFFFF;
+    --mark-accent: #60A5FA;
+  }
+
+  /* ==========================================================================
+   * SEÇÕES E CARDS BASE
+   * ========================================================================== */
+  .brand-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--dsan-border);
+  }
+
+  .section-num {
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dsan-brand);
+    display: block;
+    margin-block-end: 0.2rem;
+  }
+
+  .section-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--dsan-text);
+  }
+
+  .section-desc {
+    font-size: 0.9375rem;
+    color: var(--dsan-text-secondary);
+    max-inline-size: 68ch;
+    margin-block-start: 0.25rem;
+  }
+
+  .card {
+    background-color: var(--dsan-surface);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-md);
+    padding: 1.375rem;
+    box-shadow: var(--dsan-shadow-xs);
+  }
+
+  .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--dsan-text);
+    margin-block-end: 0.375rem;
+  }
+
+  .card-subtitle {
+    font-size: 0.875rem;
+    color: var(--dsan-text-secondary);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  /* ==========================================================================
+   * ORGANOGRAMA ARQUITETURA DE MARCA (ARPE -> DSAN -> CSAN -> GERÊNCIAS)
+   * ========================================================================== */
+  .org-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .org-level-top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .org-node {
+    padding: 1rem 1.125rem;
+    border-radius: var(--dsan-radius-sm);
+    border: 1px solid var(--dsan-border);
+    background-color: var(--dsan-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .org-node.is-directorate {
+    background-color: var(--dsan-navy-950);
+    border-color: var(--dsan-navy-800);
+    color: #FFFFFF;
+  }
+
+  .org-node.is-coordination {
+    background-color: var(--dsan-brand-soft);
+    border-color: var(--dsan-brand-border);
+  }
+
+  .org-node.is-highlight {
+    border-color: var(--dsan-brand);
+    box-shadow: inset 3px 0 0 var(--dsan-brand);
+  }
+
+  .org-tag {
+    font-family: var(--dsan-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--dsan-brand);
+  }
+
+  .org-node.is-directorate .org-tag {
+    color: #60A5FA;
+  }
+
+  .org-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .org-role {
+    font-size: 0.8125rem;
+    color: var(--dsan-text-secondary);
+  }
+
+  .org-node.is-directorate .org-role {
+    color: #94A3B8;
+  }
+
+  /* ==========================================================================
+   * VITRINE DE LOGOTIPOS & SELETOR P&B -> COR -> NEGATIVO
+   * ========================================================================== */
+  .surface-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-color: var(--dsan-surface-muted);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-sm);
+  }
+
+  .surface-btn {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--dsan-radius-xs);
+    background: transparent;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dsan-text-secondary);
+    cursor: pointer;
+
+    &:hover:not([aria-pressed="true"]) {
+      color: var(--dsan-text);
+    }
+
+    &[aria-pressed="true"] {
+      background-color: var(--dsan-surface);
+      border-color: var(--dsan-border-strong);
+      color: var(--dsan-brand-deep);
+      font-weight: 600;
+      box-shadow: var(--dsan-shadow-xs);
+    }
+  }
+
+  .logo-stage {
+    border-radius: var(--dsan-radius-md);
+    border: 1px solid var(--dsan-border);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-block-size: 11.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    --mark-primary: #144D80;
+    --mark-accent: #1D6FB8;
+    --word-primary: #144D80;
+    --word-accent: #1D6FB8;
+    --word-sub: #64748B;
+    background-color: #FFFFFF;
+  }
+
+  [data-logo-mode="slate"] .logo-stage {
+    background-color: #F1F5F9;
+  }
+
+  [data-logo-mode="mono"] .logo-stage {
+    background-color: #FFFFFF;
+    --mark-primary: #0F172A;
+    --mark-accent: #0F172A;
+    --word-primary: #0F172A;
+    --word-accent: #0F172A;
+    --word-sub: #334155;
+  }
+
+  [data-logo-mode="dark"] .logo-stage {
+    background-color: var(--dsan-navy-950);
+    border-color: var(--dsan-navy-800);
+    --mark-primary: #FFFFFF;
+    --mark-accent: #60A5FA;
+    --word-primary: #FFFFFF;
+    --word-accent: #60A5FA;
+    --word-sub: #94A3B8;
+  }
+
+  .lockup-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .lockup-inline svg {
+    inline-size: 3rem;
+    block-size: 3rem;
+    flex: none;
+  }
+
+  .lockup-text-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--word-primary);
+  }
+
+  .lockup-text-title .accent {
+    color: var(--word-accent);
+  }
+
+  .lockup-text-title .endorse {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--word-accent);
+  }
+
+  .lockup-text-sub {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--word-sub);
+    margin-block-start: 0.2rem;
+  }
+
+  .logo-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .dl-link {
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dsan-brand);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--dsan-radius-xs);
+    background-color: var(--dsan-brand-soft);
+
+    &:hover {
+      background-color: var(--dsan-brand-muted);
+    }
+  }
+
+  /* Grid Construtivo e Escala de Redução */
+  .construction-grid-box {
+    position: relative;
+    inline-size: 9.5rem;
+    block-size: 9.5rem;
+    background-color: #F8FAFC;
+    background-image:
+      linear-gradient(to right, rgba(29, 111, 184, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 111, 184, 0.12) 1px, transparent 1px);
+    background-size: 12.66px 12.66px;
+    border: 1px dashed var(--dsan-brand-border);
+    border-radius: var(--dsan-radius-sm);
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+  }
+
+  .construction-grid-box svg {
+    inline-size: 100%;
+    block-size: 100%;
+    --mark-primary: #144D80;
+    --mark-accent: #1D6FB8;
+  }
+
+  .scale-row {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    color: var(--dsan-text-muted);
+  }
+
+  .scale-item svg {
+    --mark-primary: #144D80;
+    --mark-accent: #1D6FB8;
+  }
+
+  /* Assinaturas das 5 Unidades */
+  .unit-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.125rem;
+    background-color: var(--dsan-surface);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-md);
+  }
+
+  .unit-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .unit-lockup svg {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    flex: none;
+    --mark-primary: #144D80;
+    --mark-accent: #1D6FB8;
+  }
+
+  .unit-sig {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--dsan-brand-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .unit-sig .sep {
+    color: var(--dsan-border-strong);
+    font-weight: 400;
+  }
+
+  .unit-sig .acronym {
+    color: var(--dsan-brand);
+    font-weight: 600;
+  }
+
+  .unit-fullname {
+    font-size: 0.78rem;
+    color: var(--dsan-text-muted);
+  }
+
+  /* ==========================================================================
+   * PALETA DE CORES (CLIQUE PARA COPIAR)
+   * ========================================================================== */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.875rem;
+  }
+
+  .swatch-card {
+    display: flex;
+    flex-direction: column;
+    text-align: start;
+    background-color: var(--dsan-surface);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      border-color: var(--dsan-brand);
+      box-shadow: var(--dsan-shadow-sm);
+    }
+  }
+
+  .swatch-color {
+    block-size: 4.5rem;
+    inline-size: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    border-block-end: 1px solid rgba(15, 23, 42, 0.08);
+    forced-color-adjust: none;
+  }
+
+  .swatch-contrast {
+    font-family: var(--dsan-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.125rem 0.4rem;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #0F172A;
+  }
+
+  .swatch-body {
+    padding: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .swatch-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dsan-text);
+  }
+
+  .swatch-token {
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    color: var(--dsan-brand);
+  }
+
+  .swatch-codes {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.35rem;
+    border-block-start: 1px solid var(--dsan-surface-muted);
+    font-family: var(--dsan-font-mono);
+    font-size: 0.6875rem;
+    color: var(--dsan-text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  /* ==========================================================================
+   * BOTÕES, INPUTS, BADGES & CALLOUTS OFICIAIS DSAN
+   * ========================================================================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.5rem;
+    padding-inline: 1rem;
+    border-radius: var(--dsan-radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-primary {
+    background-color: var(--dsan-brand);
+    color: #FFFFFF;
+
+    &:hover:not(:disabled) {
+      background-color: var(--dsan-brand-hover);
+    }
+  }
+
+  .btn-secondary {
+    background-color: var(--dsan-surface);
+    border-color: var(--dsan-border-strong);
+    color: var(--dsan-text);
+
+    &:hover:not(:disabled) {
+      background-color: var(--dsan-surface-muted);
+    }
+  }
+
+  .btn-topbar {
+    min-block-size: 2.125rem;
+    padding-inline: 0.75rem;
+    background-color: var(--dsan-navy-900);
+    border-color: var(--dsan-navy-800);
+    color: #E2E8F0;
+    font-size: 0.8125rem;
+
+    &:hover:not(:disabled) {
+      background-color: var(--dsan-navy-800);
+      color: #FFFFFF;
+    }
+  }
+
+  .btn-danger-subtle {
+    min-block-size: 2rem;
+    padding-inline: 0.75rem;
+    background-color: rgba(220, 38, 38, 0.14);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    color: #FECACA;
+    border-radius: var(--dsan-radius-sm);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(220, 38, 38, 0.25);
+    }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.2rem;
+    padding-inline: 0.55rem;
+    border-radius: var(--dsan-radius-xs);
+    border: 1px solid transparent;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .badge-dot {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 999px;
+    background-color: currentColor;
+  }
+
+  .badge-saa {
+    background-color: var(--dsan-saa-soft);
+    border-color: var(--dsan-saa-border);
+    color: var(--dsan-brand-deep);
+  }
+
+  .badge-ses {
+    background-color: var(--dsan-ses-bg);
+    border-color: var(--dsan-ses-border);
+    color: #5D4037;
+  }
+
+  .badge-ok {
+    background-color: var(--dsan-status-ok-bg);
+    border-color: var(--dsan-status-ok-border);
+    color: var(--dsan-status-ok);
+  }
+
+  .badge-warn {
+    background-color: var(--dsan-status-warn-bg);
+    border-color: var(--dsan-status-warn-border);
+    color: var(--dsan-status-warn);
+  }
+
+  .badge-danger {
+    background-color: var(--dsan-status-danger-bg);
+    border-color: var(--dsan-status-danger-border);
+    color: var(--dsan-status-danger);
+  }
+
+  .badge-pending {
+    background-color: var(--dsan-status-pending-bg);
+    border-color: var(--dsan-status-pending-border);
+    color: var(--dsan-status-pending);
+  }
+
+  .dsan-callout {
+    background-color: var(--dsan-brand-soft);
+    border: 1px solid var(--dsan-brand-border);
+    border-inline-start: 3.5px solid var(--dsan-brand-deep);
+    border-radius: var(--dsan-radius-sm);
+    padding: 1rem 1.125rem;
+    color: var(--dsan-text);
+  }
+
+  .dsan-callout-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--dsan-brand-deep);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-block-end: 0.375rem;
+  }
+
+  /* ==========================================================================
+   * ABAS ACESSÍVEIS DAS PROVAS REAIS (MODERN WEB GUIDANCE TABS PATTERN)
+   * ========================================================================== */
+  .proofs-tabs-bar {
+    display: flex;
+    overflow-x: auto;
+    border-block-end: 1px solid var(--dsan-border);
+    background-color: var(--dsan-surface);
+    border-start-start-radius: var(--dsan-radius-md);
+    border-start-end-radius: var(--dsan-radius-md);
+    border-inline: 1px solid var(--dsan-border);
+    border-block-start: 1px solid var(--dsan-border);
+    padding-inline: 0.75rem;
+  }
+
+  [role="tab"] {
+    position: relative;
+    flex: none;
+    padding-block: 0.9rem;
+    padding-inline: 1.125rem;
+    border: none;
+    background: transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dsan-text-secondary);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--dsan-brand-deep);
+    }
+
+    &[aria-selected="true"] {
+      color: var(--dsan-brand);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        border-block-end: 3px solid var(--dsan-brand);
+      }
+    }
+  }
+
+  /* Nenhum padding/borda direto no role="tabpanel" para compatibilidade com hidden="until-found" */
+  .tabpanel-inner {
+    background-color: var(--dsan-surface);
+    border-inline: 1px solid var(--dsan-border);
+    border-block-end: 1px solid var(--dsan-border);
+    border-end-start-radius: var(--dsan-radius-md);
+    border-end-end-radius: var(--dsan-radius-md);
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  /* ==========================================================================
+   * PROVA 1: MOCKUP INTERATIVO DO INSPESAN ("MEIO-TERMO" DSAN)
+   * ========================================================================== */
+  .app-frame {
+    border: 1px solid var(--dsan-border-strong);
+    border-radius: var(--dsan-radius-md);
+    overflow: hidden;
+    background-color: var(--dsan-bg);
+    box-shadow: var(--dsan-shadow-md);
+  }
+
+  .app-frame-topbar {
+    background-color: var(--dsan-navy-950);
+    color: #FFFFFF;
+    min-block-size: 3.5rem;
+    padding-inline: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-block-end: 1px solid var(--dsan-navy-800);
+  }
+
+  .app-frame-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .app-frame-brand svg {
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+    --mark-primary: #FFFFFF;
+    --mark-accent: #60A5FA;
+  }
+
+  .status-sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgba(21, 128, 61, 0.2);
+    border: 1px solid rgba(134, 239, 172, 0.32);
+    color: #86EFAC;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .inspesan-body {
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 880px) {
+    .inspesan-body {
+      grid-template-columns: 1.35fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .field-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dsan-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .field-hint {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--dsan-text-muted);
+  }
+
+  .field-control {
+    min-block-size: 2.625rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--dsan-radius-sm);
+    border: 1px solid var(--dsan-border-strong);
+    background-color: var(--dsan-surface);
+    font-size: 0.9375rem;
+    color: var(--dsan-text);
+
+    &:focus {
+      outline: none;
+      border-color: var(--dsan-brand);
+      box-shadow: 0 0 0 3px var(--dsan-focus-ring);
+    }
+
+    &[readonly] {
+      background-color: var(--dsan-surface-muted);
+      color: var(--dsan-text-secondary);
+      border-color: var(--dsan-border);
+    }
+  }
+
+  /* Seletor de Sistema SAA / SES / Ambos usando :has(input:checked) */
+  .service-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.625rem;
+  }
+
+  @media (max-width: 520px) {
+    .service-selector {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .service-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.3rem;
+    padding: 0.9rem 0.65rem;
+    border-radius: var(--dsan-radius-sm);
+    border: 1.5px solid var(--dsan-border-strong);
+    background-color: var(--dsan-surface);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    & input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      background-color: var(--dsan-surface-muted);
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--dsan-brand);
+      outline-offset: 2px;
+    }
+  }
+
+  .service-option.is-saa:has(input:checked) {
+    background-color: var(--dsan-saa-soft);
+    border-color: var(--dsan-saa);
+    color: var(--dsan-brand-deep);
+  }
+
+  .service-option.is-ses:has(input:checked) {
+    background-color: var(--dsan-ses-bg);
+    border-color: var(--dsan-ses);
+    color: #4E342E;
+  }
+
+  .service-option.is-both:has(input:checked) {
+    background-color: var(--dsan-brand-soft);
+    border-color: var(--dsan-brand-deep);
+    color: var(--dsan-brand-deep);
+  }
+
+  .service-opt-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .service-opt-sub {
+    font-size: 0.72rem;
+    color: var(--dsan-text-muted);
+  }
+
+  .app-frame-footer {
+    padding: 0.75rem 1.25rem;
+    background-color: var(--dsan-surface);
+    border-block-start: 1px solid var(--dsan-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--dsan-text-muted);
+  }
+
+  /* ==========================================================================
+   * PROVA 2: GEOSAN, INDICADORES & VISÃO DO HUB DSAN
+   * ========================================================================== */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .kpi-box {
+    background-color: var(--dsan-surface);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-md);
+    padding: 1rem;
+  }
+
+  .kpi-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--dsan-text-muted);
+  }
+
+  .kpi-val {
+    font-family: var(--dsan-font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dsan-text);
+    margin-block-start: 0.2rem;
+  }
+
+  .map-canvas-mock {
+    position: relative;
+    min-block-size: 15.5rem;
+    border-radius: var(--dsan-radius-md);
+    border: 1px solid var(--dsan-border);
+    background-color: #EEF3F8;
+    background-image:
+      radial-gradient(circle at 20% 45%, rgba(29, 111, 184, 0.08) 0%, transparent 45%),
+      linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .map-floating-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--dsan-radius-sm);
+    border: 1px solid var(--dsan-border);
+    inline-size: fit-content;
+  }
+
+  .map-cluster-demo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.25rem;
+    padding-block: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .pin-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: 999px;
+    border: 2.5px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    color: #FFFFFF;
+    font-family: var(--dsan-font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    forced-color-adjust: none;
+  }
+
+  /* ==========================================================================
+   * PROVA 3: FOLHA A4 DE RELATÓRIO TÉCNICO PDF & TABELA RESPONSIVA
+   * ========================================================================== */
+  .pdf-sheet {
+    background-color: #FFFFFF;
+    border: 1px solid var(--dsan-border-strong);
+    border-radius: var(--dsan-radius-sm);
+    box-shadow: var(--dsan-shadow-md);
+    max-inline-size: 54rem;
+    margin-inline: auto;
+    overflow: hidden;
+  }
+
+  .pdf-header-band {
+    background-color: var(--dsan-brand-deep);
+    color: #FFFFFF;
+    padding: 1.375rem 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .pdf-body {
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pdf-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background-color: var(--dsan-bg);
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-sm);
+  }
+
+  /* Responsive Table (Modern Web Guidance pattern with @container) */
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border: 1px solid var(--dsan-border);
+    border-radius: var(--dsan-radius-sm);
+  }
+
+  .dsan-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.8125rem;
+  }
+
+  .dsan-table caption {
+    text-align: start;
+    padding: 0.625rem 0.875rem;
+    font-weight: 600;
+    color: var(--dsan-brand-deep);
+    background-color: var(--dsan-surface-muted);
+    border-block-end: 1px solid var(--dsan-border);
+  }
+
+  .dsan-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--dsan-surface-muted);
+  }
+
+  .dsan-table :where(th, td) {
+    padding: 0.65rem 0.875rem;
+    text-align: start;
+    border-block-end: 1px solid var(--dsan-border);
+  }
+
+  .dsan-table thead th {
+    font-weight: 600;
+    color: var(--dsan-text-secondary);
+  }
+
+  .dsan-table tbody tr:last-child :where(th, td) {
+    border-block-end: none;
+  }
+
+  .dsan-table tbody th {
+    font-family: var(--dsan-font-mono);
+    font-weight: 600;
+    color: var(--dsan-text);
+    background-color: var(--dsan-surface);
+  }
+
+  @container (width < 560px) {
+    .dsan-table, .dsan-table thead, .dsan-table tbody, .dsan-table tr, .dsan-table th, .dsan-table td {
+      display: block;
+    }
+
+    .dsan-table thead {
+      display: none;
+    }
+
+    .dsan-table tr:not(:last-child) {
+      border-block-end: 2px solid var(--dsan-border-strong);
+    }
+
+    .dsan-table tbody th {
+      background-color: var(--dsan-surface-muted);
+    }
+
+    .dsan-table {
+      --label-2: "Ativo / Instalação";
+      --label-3: "Sistema";
+      --label-4: "Status";
+      --label-5: "Apontamento";
+    }
+
+    .dsan-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--dsan-text-secondary); }
+    .dsan-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--dsan-text-secondary); }
+    .dsan-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--dsan-text-secondary); }
+    .dsan-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--dsan-text-secondary); }
+  }
+
+  /* ==========================================================================
+   * REGRAS DE USO (CERTO vs. PROIBIDO) & TOAST
+   * ========================================================================== */
+  .rule-card {
+    border-radius: var(--dsan-radius-md);
+    padding: 1.125rem;
+    border: 1px solid var(--dsan-border);
+    background-color: var(--dsan-surface);
+  }
+
+  .rule-card.is-do {
+    border-block-start: 3px solid var(--dsan-status-ok);
+  }
+
+  .rule-card.is-dont {
+    border-block-start: 3px solid var(--dsan-status-danger);
+  }
+
+  .toast-live {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 60;
+    background-color: var(--dsan-navy-950);
+    color: #FFFFFF;
+    border: 1px solid var(--dsan-navy-800);
+    padding: 0.65rem 1rem;
+    border-radius: var(--dsan-radius-sm);
+    box-shadow: var(--dsan-shadow-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .btn, .card, .badge, .swatch-card, .service-option {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  @media print {
+    .dsan-topbar, .section-subnav, .surface-switcher, .proofs-tabs-bar, .no-print, .toast-live {
+      display: none !important;
+    }
+    .page-container {
+      padding: 0;
+      gap: 1.5rem;
+    }
+    [role="tabpanel"][hidden] {
+      display: block !important;
+    }
+    .card, .pdf-sheet, .app-frame {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+  }
+}

@@ -1,0 +1,133 @@
+/**
+ * DSAN · ARPE — Design Tokens Oficiais v1.0
+ * Diretoria de Saneamento · Agência de Regulação de Pernambuco
+ * Desenvolvido e mantido por GEDI · DSAN
+ *
+ * Compatível com GeoSAN (Next.js/Tailwind), InspeSAN, Indicadores e futuro Hub DSAN.
+ * Inclui aliases retrocompatíveis (--brand, --brand-deep, --saa, --ses).
+ */
+
+:root {
+  /* ==========================================================================
+   * 1. CORES INSTITUCIONAIS (MARCA DSAN · ARPE)
+   * Uso: App Shell, navegação principal, botões primários, foco e títulos.
+   * ========================================================================== */
+  --dsan-navy-950: #0B1E33;      /* RGB(11, 30, 51)   | CMYK(95, 75, 45, 55) — Topbar institucional */
+  --dsan-navy-900: #0F2942;      /* RGB(15, 41, 66)   | CMYK(92, 68, 38, 40) — Superfície secundária topbar */
+  --dsan-navy-800: #12385B;      /* RGB(18, 56, 91)   | CMYK(90, 64, 28, 22) — Borda/hover sobre marinho */
+  --dsan-brand-deep: #144D80;    /* RGB(20, 77, 128)  | CMYK(90, 60, 18, 10) — Azul regulatório profundo */
+  --dsan-brand: #1D6FB8;         /* RGB(29, 111, 184) | CMYK(85, 45, 0, 0)   — Azul técnico primário */
+  --dsan-brand-hover: #175A96;   /* RGB(23, 90, 150)  | CMYK(88, 52, 5, 5)   — Hover de ação primária */
+  --dsan-brand-active: #124675;  /* RGB(18, 70, 117)  | CMYK(90, 58, 12, 14) — Active/pressed */
+  --dsan-brand-soft: #EFF6FC;    /* RGB(239, 246, 252)| CMYK(6, 2, 0, 0)     — Fundo sutil informativo/seleção */
+  --dsan-brand-muted: #DCEBFA;   /* RGB(220, 235, 250)| CMYK(13, 5, 0, 0)    — Badge institucional claro */
+  --dsan-brand-border: #93C5FD;  /* RGB(147, 197, 253)| CMYK(40, 16, 0, 0)   — Borda de seleção/foco suave */
+  --dsan-focus-ring: rgba(29, 111, 184, 0.28);
+
+  /* ==========================================================================
+   * 2. ESCALA NEUTRA DE INTERFACE (SLATE — ÁREA DE CONTEÚDO CLARA)
+   * Uso: Fundos, cards, tabelas, textos de alto contraste (campo e escritório).
+   * ========================================================================== */
+  --dsan-bg: #F8FAFC;            /* Slate 50  — Fundo geral das aplicações */
+  --dsan-surface: #FFFFFF;       /* White     — Cards, gavetas, modais e folha A4 */
+  --dsan-surface-muted: #F1F5F9; /* Slate 100 — Inputs leitura, cabeçalho tabela, hover sutil */
+  --dsan-surface-subtle: #E2E8F0;/* Slate 200 — Pílulas neutras e divisores ativos */
+  --dsan-border: #E2E8F0;        /* Slate 200 — Borda estrutural padrão (1px) */
+  --dsan-border-strong: #CBD5E1; /* Slate 300 — Borda de inputs e controles */
+  --dsan-text: #0F172A;          /* Slate 900 — Texto primário (contraste > 15:1 AAA) */
+  --dsan-text-secondary: #475569;/* Slate 600 — Texto secundário (contraste > 7:1 AAA) */
+  --dsan-text-muted: #64748B;    /* Slate 500 — Metadados e rótulos auxiliares (AA) */
+  --dsan-text-on-dark: #F8FAFC;  /* Texto principal sobre a barra institucional escura */
+  --dsan-text-on-dark-muted: #94A3B8; /* Chancela/subtítulo sobre barra escura */
+
+  /* ==========================================================================
+   * 3. TOKENS SEMÂNTICOS DO SANEAMENTO (100% RESERVADOS PARA DADOS)
+   * Regra: Nunca usar estas cores como decoração estética sem significado técnico.
+   * ========================================================================== */
+
+  /* Sistemas de Saneamento (Urbano e Rural) */
+  --dsan-saa: #1D6FB8;           /* CMYK(85, 45, 0, 0)   — SAA: Abastecimento de Água */
+  --dsan-saa-soft: #EBF5FF;
+  --dsan-saa-border: #93C5FD;
+
+  --dsan-ses: #795548;           /* CMYK(35, 55, 62, 30) — SES: Esgotamento Sanitário */
+  --dsan-ses-soft: #F6F1EE;
+  --dsan-ses-bg: #F6F1EE;
+  --dsan-ses-border: #D7CCC8;
+
+  --dsan-cluster-mixed: conic-gradient(#1D6FB8 0 50%, #795548 50% 100%);
+
+  /* Operadores / Concessionárias / Recortes Regulatórios */
+  --dsan-op-aqua: #0D9488;       /* CMYK(82, 12, 48, 0)  — AQUA (MRAE-II / RMR–Pajeú) */
+  --dsan-op-aqua-soft: #F0FDFA;
+  --dsan-op-vita: #4F46E5;       /* CMYK(76, 72, 0, 0)   — VITA (MRAE-I / Sertão) */
+  --dsan-op-vita-soft: #EEF2FF;
+  --dsan-op-compesa: #0369A1;    /* CMYK(90, 48, 8, 2)   — Compesa / Operação Estadual */
+  --dsan-op-compesa-soft: #F0F9FF;
+  --dsan-op-rural: #3F6212;      /* CMYK(68, 28, 95, 18) — Saneamento Rural (GERU / SISAR) */
+  --dsan-op-rural-soft: #F7FEE7;
+
+  /* Status de Vistoria Técnica & Condição Operacional */
+  --dsan-status-ok: #15803D;     /* CMYK(82, 15, 92, 5)  — Conforme / Operante / Sincronizado */
+  --dsan-status-ok-bg: #F0FDF4;
+  --dsan-status-ok-border: #86EFAC;
+
+  --dsan-status-warn: #B45309;   /* CMYK(12, 65, 98, 5)  — Divergente / Alerta / Parcial */
+  --dsan-status-warn-accent: #D97706;
+  --dsan-status-warn-bg: #FFFBEB;
+  --dsan-status-warn-border: #FCD34D;
+
+  --dsan-status-danger: #DC2626; /* CMYK(8, 92, 88, 2)   — Inoperante / Crítico / Inexistente */
+  --dsan-status-danger-bg: #FEF2F2;
+  --dsan-status-danger-border: #FCA5A5;
+
+  --dsan-status-pending: #475569;/* CMYK(58, 42, 32, 12) — Pendente / Não Vistoriado */
+  --dsan-status-pending-bg: #F1F5F9;
+  --dsan-status-pending-border: #CBD5E1;
+
+  /* ==========================================================================
+   * 4. TIPOGRAFIA E ESCALA MODULAR
+   * ========================================================================== */
+  --dsan-font-sans: 'Geist', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --dsan-font-mono: 'Geist Mono', 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --dsan-text-xs: 0.75rem;       /* 12px — Badges, códigos auxiliares, legendas */
+  --dsan-text-sm: 0.875rem;      /* 14px — Densidade padrão de tabelas, labels e botões */
+  --dsan-text-base: 1rem;        /* 16px — Corpo de leitura e inputs mobile (evita zoom iOS) */
+  --dsan-text-lg: 1.125rem;      /* 18px — Títulos de cards e seções */
+  --dsan-text-xl: 1.375rem;      /* 22px — Títulos de página */
+  --dsan-text-2xl: 1.75rem;      /* 28px — KPIs principais e cabeçalhos de relatório */
+
+  /* ==========================================================================
+   * 5. GEOMETRIA, BORDAS, SOMBRAS E LAYOUT (CONTIDOS — PADRÃO DSAN)
+   * ========================================================================== */
+  --dsan-radius-xs: 0.375rem;    /* 6px  — Badges técnicos e tags */
+  --dsan-radius-sm: 0.5rem;      /* 8px  — Botões, inputs, selects */
+  --dsan-radius-md: 0.75rem;     /* 12px — Cards, gavetas, painéis e modais */
+  --dsan-radius-lg: 1rem;        /* 16px — Containers maiores / vitrines */
+
+  --dsan-topbar-height: 3.5rem;  /* 56px — Altura padrão do App Shell institucional */
+
+  --dsan-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dsan-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dsan-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
+
+  /* ==========================================================================
+   * 6. ALIASES RETROCOMPATÍVEIS (GEOSAN globals.css)
+   * ========================================================================== */
+  --brand: var(--dsan-brand);
+  --brand-deep: var(--dsan-brand-deep);
+  --saa: var(--dsan-saa);
+  --ses: var(--dsan-ses);
+  --radius: var(--dsan-radius-md);
+}
+
+/* Regras globais utilitárias para relatórios PDF / Impressão A4 */
+@media print {
+  :root {
+    --dsan-bg: #FFFFFF;
+    --dsan-shadow-xs: none;
+    --dsan-shadow-sm: none;
+    --dsan-shadow-md: none;
+  }
+}

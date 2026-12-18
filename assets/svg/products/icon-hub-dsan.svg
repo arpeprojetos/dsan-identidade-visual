@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Ícone Hub DSAN">
+  <!-- Módulos Integrados do Ecossistema -->
+  <rect x="7" y="7" width="14" height="14" rx="4" stroke="#144D80" stroke-width="3.5"/>
+  <rect x="7" y="27" width="14" height="14" rx="4" stroke="#144D80" stroke-width="3.5"/>
+  <rect x="27" y="27" width="14" height="14" rx="4" stroke="#144D80" stroke-width="3.5"/>
+  <!-- Núcleo Inteligente Conectado (Quadrante Superior Direito) -->
+  <rect x="27" y="7" width="14" height="14" rx="7" stroke="#1D6FB8" stroke-width="3.5"/>
+  <circle cx="34" cy="14" r="3" fill="#1D6FB8"/>
+</svg>

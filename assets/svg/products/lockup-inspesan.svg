@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" fill="none" role="img" aria-label="InspeSAN — DSAN · ARPE">
+  <g transform="translate(8, 8)">
+    <rect x="17" y="5" width="14" height="7" rx="3.5" stroke="#144D80" stroke-width="3.4"/>
+    <path d="M17 8H13C9.68629 8 7 10.6863 7 14V36C7 39.3137 9.68629 42 13 42H24" stroke="#144D80" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31 8H35C38.3137 8 41 10.6863 41 14V22" stroke="#144D80" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 20H26" stroke="#144D80" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M15 28H21" stroke="#144D80" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M25.5 33.5L30.5 38.5L41.5 27.5" stroke="#1D6FB8" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="66" y="34" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.03em" fill="#144D80">Inspe<tspan fill="#1D6FB8">SAN</tspan></text>
+  <text x="67" y="50" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#64748B">DSAN · ARPE</text>
+</svg>

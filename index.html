@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSAN · ARPE — Manual de Identidade Visual &amp; Design System</title>
+  <meta name="description" content="Manual de Identidade Visual, Arquitetura de Marca e Design Tokens da Diretoria de Saneamento (DSAN) da ARPE e suas soluções (GeoSAN, InspeSAN, Indicadores e Hub DSAN).">
+  <link rel="icon" type="image/svg+xml" href="assets/svg/dsan-symbol-color.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens/tokens.css">
+  <link rel="stylesheet" href="styles/brandbook.css">
+</head>
+<body>
+  <!-- Sprite Vetorial Inline (Zero latência, compatível com file:// e tematizável via CSS custom properties) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" width="0" height="0" style="display: none;">
+    <!-- Símbolo-Mãe Institucional DSAN (Grid 48x48, Módulo 4px) -->
+    <symbol id="sym-dsan" viewBox="0 0 48 48">
+      <path d="M26 6H15C10.0294 6 6 10.0294 6 15V33C6 37.9706 10.0294 42 15 42H33C37.9706 42 42 37.9706 42 33V22" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 25C19.5 25 19.5 17 25 17H29" fill="none" stroke="var(--mark-accent, #1D6FB8)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 33H20C25.5 33 25.5 25 31 25H34" fill="none" stroke="var(--mark-accent, #1D6FB8)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="36" cy="12" r="4" fill="var(--mark-accent, #1D6FB8)"/>
+    </symbol>
+
+    <!-- Ícone GeoSAN (Consulta & Inteligência Geográfica) -->
+    <symbol id="sym-geosan" viewBox="0 0 48 48">
+      <path d="M24 6C16.8203 6 11 11.8203 11 19C11 28.2 24 38 24 38C24 38 37 28.2 37 19C37 11.8203 31.1797 6 24 6Z" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M10 42H38" fill="none" stroke="var(--mark-accent, #1D6FB8)" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="24" cy="19" r="4.2" fill="var(--mark-accent, #1D6FB8)"/>
+    </symbol>
+
+    <!-- Ícone InspeSAN (Vistoria em Campo & Inventário de Bens Reversíveis) -->
+    <symbol id="sym-inspesan" viewBox="0 0 48 48">
+      <rect x="17" y="5" width="14" height="7" rx="3.5" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.4"/>
+      <path d="M17 8H13C9.68629 8 7 10.6863 7 14V36C7 39.3137 9.68629 42 13 42H24" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M31 8H35C38.3137 8 41 10.6863 41 14V22" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 20H26" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M15 28H21" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M25.5 33.5L30.5 38.5L41.5 27.5" fill="none" stroke="var(--mark-accent, #1D6FB8)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- Ícone Indicadores (Monitoramento & Decisão Executiva) -->
+    <symbol id="sym-indicadores" viewBox="0 0 48 48">
+      <path d="M7 9V35C7 38.866 10.134 42 14 42H41" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="14" y="25" width="5.6" height="10" rx="2" fill="var(--mark-primary, #144D80)"/>
+      <rect x="23" y="18" width="5.6" height="17" rx="2" fill="var(--mark-primary, #144D80)"/>
+      <rect x="32" y="11" width="5.6" height="24" rx="2" fill="var(--mark-accent, #1D6FB8)"/>
+      <circle cx="16.8" cy="15" r="3.4" fill="var(--mark-accent, #1D6FB8)"/>
+    </symbol>
+
+    <!-- Ícone Hub DSAN (Portal Centralizador de Soluções) -->
+    <symbol id="sym-hub" viewBox="0 0 48 48">
+      <rect x="7" y="7" width="14" height="14" rx="4" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.5"/>
+      <rect x="7" y="27" width="14" height="14" rx="4" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.5"/>
+      <rect x="27" y="27" width="14" height="14" rx="4" fill="none" stroke="var(--mark-primary, #144D80)" stroke-width="3.5"/>
+      <rect x="27" y="7" width="14" height="14" rx="7" fill="none" stroke="var(--mark-accent, #1D6FB8)" stroke-width="3.5"/>
+      <circle cx="34" cy="14" r="3" fill="var(--mark-accent, #1D6FB8)"/>
+    </symbol>
+  </svg>
+
+  <!-- APP SHELL OFICIAL DSAN: Barra Superior Institucional Escura (#0B1E33) -->
+  <header class="dsan-topbar">
+    <div class="topbar-brand">
+      <svg class="topbar-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <use href="#sym-dsan"></use>
+      </svg>
+      <div class="topbar-titles">
+        <span class="topbar-title">DSAN <span class="accent">Design System</span></span>
+        <span class="topbar-divider" aria-hidden="true">|</span>
+        <span class="topbar-endorsement">DIRETORIA DE SANEAMENTO · ARPE</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge-version">v1.0 · GEDI</span>
+      <button type="button" class="btn btn-topbar" data-trigger-print>Exportar / Imprimir PDF</button>
+    </div>
+  </header>
+
+  <!-- Navegação Rápida por Capítulos -->
+  <nav class="section-subnav" aria-label="Capítulos do Manual da Marca">
+    <div class="section-subnav-inner">
+      <a class="subnav-link is-active" href="#estrategia">01. Estratégia</a>
+      <a class="subnav-link" href="#marca-dsan">02. Marca &amp; Unidades</a>
+      <a class="subnav-link" href="#produtos">03. Produtos</a>
+      <a class="subnav-link" href="#cores">04. Cores &amp; Tokens</a>
+      <a class="subnav-link" href="#tipografia-ui">05. Tipografia &amp; UI</a>
+      <a class="subnav-link" href="#provas-reais">06. Provas Reais</a>
+      <a class="subnav-link" href="#regras">07. Regras de Uso</a>
+    </div>
+  </nav>
+
+  <main class="page-container">
+    <!-- HERO -->
+    <section class="hero-banner" aria-labelledby="hero-heading">
+      <div>
+        <span class="eyebrow">MANUAL DE IDENTIDADE VISUAL &amp; UI TOKENS</span>
+        <h1 id="hero-heading" class="hero-title">Sistema Visual Unificado da Diretoria de Saneamento (DSAN · ARPE)</h1>
+        <p class="hero-lead">
+          Padrão institucional e técnico concebido pela <strong>GEDI</strong> para unificar as interfaces de software e relatórios PDF gerados pelas soluções da DSAN — equilibrando a <strong>autoridade regulatória da ARPE</strong> com a <strong>clareza funcional orientada a dados</strong> em campo e em escritório.
+        </p>
+        <div class="hero-meta-pills">
+          <span class="meta-pill">Dupla de Azuis Institucionais + Neutros Slate</span>
+          <span class="meta-pill">Tipografia Geist &amp; Geist Mono</span>
+          <span class="meta-pill">Grid Vetorial 48×48 (Módulo 4px)</span>
+          <span class="meta-pill">Tokens prontos para Next.js / Tailwind</span>
+        </div>
+      </div>
+
+      <div class="hero-card-preview" aria-label="Resumo visual da família DSAN">
+        <div class="hero-lockup-row">
+          <svg class="hero-lockup-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <use href="#sym-dsan"></use>
+          </svg>
+          <div>
+            <div style="font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;">
+              DSAN <span style="color: #60A5FA; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.04em;">· ARPE</span>
+            </div>
+            <div style="font-size: 0.8125rem; color: #94A3B8; margin-block-start: 0.2rem;">
+              Regulação, Fiscalização e Inteligência em Saneamento
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-product-mini-row">
+          <div class="mini-prod-chip">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+            <span>GeoSAN</span>
+          </div>
+          <div class="mini-prod-chip">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-inspesan"></use></svg>
+            <span>InspeSAN</span>
+          </div>
+          <div class="mini-prod-chip">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-indicadores"></use></svg>
+            <span>Indicadores</span>
+          </div>
+          <div class="mini-prod-chip">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-hub"></use></svg>
+            <span>Hub DSAN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         01. ESTRATÉGIA, ERGONOMIA & ARQUITETURA INSTITUCIONAL
+         ====================================================================== -->
+    <section id="estrategia" class="brand-section" aria-labelledby="sec-01-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">01 · BASE ESTRATÉGICA E BRIEFING</span>
+          <h2 id="sec-01-title" class="section-title">Posicionamento, Contextos de Uso &amp; Arquitetura Organizacional</h2>
+          <p class="section-desc">
+            A DSAN regula e fiscaliza os serviços delegados de abastecimento de água (SAA) e esgotamento sanitário (SES) — urbanos e rurais — nos 184 municípios de Pernambuco e Fernando de Noronha (12 RDs). Sua identidade evita clichês comerciais e prioriza auditabilidade, precisão técnica e ergonomia.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Contextos Ergonômicos -->
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-saa" style="margin-block-end: 0.65rem;">Contexto 1 · Campo &amp; Mobile</span>
+          <h3 class="card-title">Fiscais e Técnicos em Vistoria</h3>
+          <p class="card-subtitle">
+            Uso sob sol intenso, operação com uma mão e conectividade intermitente (<strong>InspeSAN</strong>, utilizado por <code>GFIS</code> e <code>GERU</code>). Exige fundo claro de altíssimo contraste (&gt;15:1), alvos de toque de no mínimo <code>42px</code> e ausência de blocos decorativos pesados.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-saa" style="margin-block-end: 0.65rem;">Contexto 2 · Análise Espacial &amp; Dados</span>
+          <h3 class="card-title">Especialistas e Analistas Regulatórios</h3>
+          <p class="card-subtitle">
+            Exploração cartográfica densa de mais de 20,6 mil bens reversíveis e filtros em cascata (<strong>GeoSAN</strong>, utilizado por <code>CSAN</code>, <code>GEOP</code> e <code>GEDI</code>). Exige cromo de interface neutro (<em>Slate</em>) para não competir com as cores semânticas do mapa.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-saa" style="margin-block-end: 0.65rem;">Contexto 3 · Decisão &amp; Auditoria</span>
+          <h3 class="card-title">Coordenação, Diretoria e Mesa Diretora</h3>
+          <p class="card-subtitle">
+            Leitura executiva de KPIs (<strong>Indicadores</strong>) e emissão de relatórios técnicos oficiais em PDF. Exige sobriedade institucional, códigos monoespaçados tabulares e fidelidade visual tanto em tela quanto em exportação A4.
+          </p>
+        </article>
+      </div>
+
+      <!-- Organograma e Regra de Arquitetura de Marca -->
+      <div class="card org-tree">
+        <div>
+          <h3 class="card-title">Arquitetura Institucional Endossada (ARPE → DSAN → CSAN → Gerências)</h3>
+          <p class="card-subtitle">
+            Para evitar a fragmentação em múltiplos logotipos, o símbolo gráfico pertence à <strong>DSAN · ARPE</strong> como um todo. A <strong>CSAN</strong> (que coordena as gerências da diretoria) e as <strong>4 Gerências</strong> utilizam assinaturas tipográficas modulares derivadas da mesma matriz.
+          </p>
+        </div>
+
+        <div class="org-level-top">
+          <div class="org-node is-directorate">
+            <span class="org-tag">AUTARQUIA &amp; DIRETORIA</span>
+            <span class="org-name">DSAN · ARPE</span>
+            <span class="org-role">Diretoria de Saneamento da Agência de Regulação de Pernambuco</span>
+          </div>
+          <div class="org-node is-coordination">
+            <span class="org-tag">COORDENAÇÃO GERAL DA DSAN</span>
+            <span class="org-name">DSAN · CSAN</span>
+            <span class="org-role">Coordenadoria de Saneamento — coordena e articula as 4 gerências técnicas</span>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="org-node is-highlight">
+            <span class="org-tag">DSAN · GEDI</span>
+            <span class="org-name">Desenvolvimento e Informações Estratégicas</span>
+            <span class="org-role">Guardiã das aplicações, dados, automações e deste Design System</span>
+          </div>
+          <div class="org-node">
+            <span class="org-tag">DSAN · GERU</span>
+            <span class="org-name">Água e Esgoto Rural</span>
+            <span class="org-role">Regulação e acompanhamento de sistemas rurais de saneamento</span>
+          </div>
+          <div class="org-node">
+            <span class="org-tag">DSAN · GFIS</span>
+            <span class="org-name">Fiscalização</span>
+            <span class="org-role">Inspeções técnicas em campo, conformidade e relatórios de vistoria</span>
+          </div>
+          <div class="org-node">
+            <span class="org-tag">DSAN · GEOP</span>
+            <span class="org-name">Operações</span>
+            <span class="org-role">Monitoramento operacional contínuo dos sistemas delegados (SAA/SES)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02. MARCA DSAN, VALIDAÇÃO P&B, GRID E CHANCELAS DAS UNIDADES
+         ====================================================================== -->
+    <section id="marca-dsan" class="brand-section" aria-labelledby="sec-02-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">02 · LOGOTIPO, GRID E UNIDADES</span>
+          <h2 id="sec-02-title" class="section-title">Símbolo Institucional DSAN &amp; Assinaturas Modulares</h2>
+          <p class="section-desc">
+            O símbolo substitui a "gota d'água" clichê de concessionárias por uma síntese geométrica de <strong>Baliza Regulatória</strong> (moldura estrutural), <strong>Fluxo Hidráulico em Malha</strong> (canais paralelos contínuos) e <strong>Nó de Controle e Decisão</strong> (quadrante superior direito).
+          </p>
+        </div>
+
+        <div class="surface-switcher" role="group" aria-label="Alternar superfície de teste do logotipo">
+          <button type="button" class="surface-btn" data-set-logo-mode="light" aria-pressed="true">Positivo Claro</button>
+          <button type="button" class="surface-btn" data-set-logo-mode="slate" aria-pressed="false">Superfície Slate</button>
+          <button type="button" class="surface-btn" data-set-logo-mode="mono" aria-pressed="false">Validação P&amp;B</button>
+          <button type="button" class="surface-btn" data-set-logo-mode="dark" aria-pressed="false">Negativo Marinho</button>
+        </div>
+      </div>
+
+      <!-- Vitrine de Versões do Logotipo com troca ao vivo -->
+      <div id="logo-validation-area" data-logo-mode="light" class="grid-3">
+        <!-- Horizontal Principal -->
+        <div class="card">
+          <div class="logo-stage">
+            <div class="lockup-inline">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <div>
+                <div class="lockup-text-title">DSAN <span class="endorse">· ARPE</span></div>
+                <div class="lockup-text-sub">Diretoria de Saneamento</div>
+              </div>
+            </div>
+          </div>
+          <div class="logo-card-footer">
+            <span><strong>Assinatura Horizontal</strong> (Principal)</span>
+            <a class="dl-link" href="assets/svg/dsan-logo-horizontal.svg" download>SVG ↓</a>
+          </div>
+        </div>
+
+        <!-- Vertical Centrada -->
+        <div class="card">
+          <div class="logo-stage">
+            <svg style="inline-size: 3.25rem; block-size: 3.25rem;" viewBox="0 0 48 48" aria-hidden="true">
+              <use href="#sym-dsan"></use>
+            </svg>
+            <div style="text-align: center;">
+              <div class="lockup-text-title" style="font-size: 1.4rem;">DSAN <span class="endorse" style="font-size: 1rem;">· ARPE</span></div>
+              <div class="lockup-text-sub">Diretoria de Saneamento</div>
+            </div>
+          </div>
+          <div class="logo-card-footer">
+            <span><strong>Assinatura Vertical</strong> (Capas / Login)</span>
+            <a class="dl-link" href="assets/svg/dsan-logo-vertical.svg" download>SVG ↓</a>
+          </div>
+        </div>
+
+        <!-- Símbolo Isolado / Negativo -->
+        <div class="card">
+          <div class="logo-stage">
+            <svg style="inline-size: 4rem; block-size: 4rem;" viewBox="0 0 48 48" aria-hidden="true">
+              <use href="#sym-dsan"></use>
+            </svg>
+          </div>
+          <div class="logo-card-footer">
+            <span><strong>Símbolo Isolado</strong> (Cor / P&amp;B / Negativo)</span>
+            <div style="display: flex; gap: 0.35rem;">
+              <a class="dl-link" href="assets/svg/dsan-symbol-color.svg" download>Cor</a>
+              <a class="dl-link" href="assets/svg/dsan-symbol-mono-dark.svg" download>P&amp;B</a>
+              <a class="dl-link" href="assets/svg/dsan-logo-negative.svg" download>Neg</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Construtivo, Área de Proteção e Redução Mínima -->
+      <div class="grid-2">
+        <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+          <div class="construction-grid-box" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><use href="#sym-dsan"></use></svg>
+          </div>
+          <div style="flex: 1; min-inline-size: 14rem;">
+            <h3 class="card-title">Grid Construtivo 48×48 &amp; Área de Proteção</h3>
+            <p class="card-subtitle">
+              Construído sobre malha ortogonal de módulo <code>4px</code>, traço constante de <code>3.6px</code> com terminais circulares e espaçamento interno de <code>8px</code> entre canais para impedir empastamento em baixas resoluções.
+            </p>
+            <p class="card-subtitle" style="margin-block-start: 0.5rem;">
+              <strong>Respiro mínimo obrigatório:</strong> equivalente a <code>25%</code> da altura do símbolo (<code>12px</code> no grid base) livre em todas as direções.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Teste de Redução Mínima (Até Favicon 16×16px)</h3>
+          <p class="card-subtitle">
+            O símbolo mantém abertura clara entre a baliza, os dois canais hidráulicos e o nó regulatório até <code>16px</code> em telas (ou <code>7mm</code> em documentos PDF impressos).
+          </p>
+          <div class="scale-row" aria-label="Demonstração do símbolo em 64, 48, 32, 24 e 16 pixels">
+            <div class="scale-item">
+              <svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <span>64px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <span>48px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <span>32px (Topbar)</span>
+            </div>
+            <div class="scale-item">
+              <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <span>24px</span>
+            </div>
+            <div class="scale-item">
+              <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <span>16px (Mín.)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chancelas das 5 Unidades -->
+      <div class="card">
+        <div style="margin-block-end: 1rem;">
+          <h3 class="card-title">Assinaturas Tipográficas Padronizadas por Unidade</h3>
+          <p class="card-subtitle">
+            Utilizadas em cabeçalhos de relatórios setoriais e créditos técnicos de rodapé (ex.: <code>Desenvolvido por GEDI · DSAN/ARPE</code>). Todas preservam o símbolo único e a dupla cromática oficial.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="unit-card">
+            <div class="unit-lockup">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <div>
+                <div class="unit-sig">DSAN <span class="sep">|</span> <span class="acronym">CSAN</span></div>
+                <div class="unit-fullname">Coordenadoria de Saneamento · ARPE</div>
+              </div>
+            </div>
+            <a class="dl-link" href="assets/svg/units/dsan-csan.svg" download>SVG ↓</a>
+          </div>
+
+          <div class="unit-card">
+            <div class="unit-lockup">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <div>
+                <div class="unit-sig">DSAN <span class="sep">|</span> <span class="acronym">GEDI</span></div>
+                <div class="unit-fullname">Gerência de Desenvolvimento e Informações Estratégicas</div>
+              </div>
+            </div>
+            <a class="dl-link" href="assets/svg/units/dsan-gedi.svg" download>SVG ↓</a>
+          </div>
+
+          <div class="unit-card">
+            <div class="unit-lockup">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <div>
+                <div class="unit-sig">DSAN <span class="sep">|</span> <span class="acronym">GERU</span></div>
+                <div class="unit-fullname">Gerência de Água e Esgoto Rural · ARPE</div>
+              </div>
+            </div>
+            <a class="dl-link" href="assets/svg/units/dsan-geru.svg" download>SVG ↓</a>
+          </div>
+
+          <div class="unit-card">
+            <div class="unit-lockup">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <div>
+                <div class="unit-sig">DSAN <span class="sep">|</span> <span class="acronym">GFIS</span></div>
+                <div class="unit-fullname">Gerência de Fiscalização · ARPE</div>
+              </div>
+            </div>
+            <a class="dl-link" href="assets/svg/units/dsan-gfis.svg" download>SVG ↓</a>
+          </div>
+
+          <div class="unit-card">
+            <div class="unit-lockup">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-dsan"></use></svg>
+              <div>
+                <div class="unit-sig">DSAN <span class="sep">|</span> <span class="acronym">GEOP</span></div>
+                <div class="unit-fullname">Gerência de Operações · ARPE</div>
+              </div>
+            </div>
+            <a class="dl-link" href="assets/svg/units/dsan-geop.svg" download>SVG ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03. FAMÍLIA DE PRODUTOS (BRANDED HOUSE)
+         ====================================================================== -->
+    <section id="produtos" class="brand-section" aria-labelledby="sec-03-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">03 · ECOSSISTEMA DE SOLUÇÕES DIGITAIS</span>
+          <h2 id="sec-03-title" class="section-title">Família Visual de Produtos (GeoSAN, InspeSAN, Indicadores e Hub DSAN)</h2>
+          <p class="section-desc">
+            Cada produto possui uma silhueta geométrica distinta para rápida leitura em abas, atalhos mobile e cards, mas compartilha o mesmo traço de <code>3.6px</code>, o motivo do nó circular e a paleta institucional da DSAN — sem cores "arco-íris" aleatórias por aplicativo.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- GeoSAN -->
+        <article class="card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div class="lockup-inline" style="--mark-primary:#144D80; --mark-accent:#1D6FB8;">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+              <div>
+                <div style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: #144D80;">Geo<span style="color: #1D6FB8;">SAN</span></div>
+                <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: #64748B;">DSAN · ARPE</div>
+              </div>
+            </div>
+            <span class="badge badge-ok"><span class="badge-dot" aria-hidden="true"></span>Em Produção</span>
+          </div>
+          <p class="card-subtitle">
+            <strong>Consulta e Inteligência Geográfica</strong> (antigo <em>buscARPE</em>). Símbolo une o pino cartográfico estrutural à linha territorial das 12 RDs e ao nó georreferenciado.
+          </p>
+          <div class="app-frame-topbar" style="border-radius: var(--dsan-radius-sm); min-block-size: 3rem;">
+            <div class="app-frame-brand">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+              <span style="font-weight: 700; font-size: 0.95rem;">Geo<span style="color: #60A5FA;">SAN</span></span>
+              <span style="color: #475569;">|</span>
+              <span style="font-size: 0.72rem; color: #94A3B8; letter-spacing: 0.05em;">DSAN · ARPE</span>
+            </div>
+            <div style="display: flex; gap: 0.4rem;">
+              <a class="dl-link" href="assets/svg/products/icon-geosan.svg" download>Ícone SVG</a>
+              <a class="dl-link" href="assets/svg/products/lockup-geosan.svg" download>Lockup</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- InspeSAN -->
+        <article class="card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div class="lockup-inline" style="--mark-primary:#144D80; --mark-accent:#1D6FB8;">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-inspesan"></use></svg>
+              <div>
+                <div style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: #144D80;">Inspe<span style="color: #1D6FB8;">SAN</span></div>
+                <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: #64748B;">DSAN · ARPE</div>
+              </div>
+            </div>
+            <span class="badge badge-saa">Rebrand Oficial · Antigo Inventory</span>
+          </div>
+          <p class="card-subtitle">
+            <strong>Vistoria Técnica e Inventário de Bens Reversíveis em Campo.</strong> Forma dupla direta com o GeoSAN: módulo técnico de inspeção com validação angular de conformidade.
+          </p>
+          <div class="app-frame-topbar" style="border-radius: var(--dsan-radius-sm); min-block-size: 3rem;">
+            <div class="app-frame-brand">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-inspesan"></use></svg>
+              <span style="font-weight: 700; font-size: 0.95rem;">Inspe<span style="color: #60A5FA;">SAN</span></span>
+              <span style="color: #475569;">|</span>
+              <span style="font-size: 0.72rem; color: #94A3B8; letter-spacing: 0.05em;">DSAN · ARPE</span>
+            </div>
+            <div style="display: flex; gap: 0.4rem;">
+              <a class="dl-link" href="assets/svg/products/icon-inspesan.svg" download>Ícone SVG</a>
+              <a class="dl-link" href="assets/svg/products/lockup-inspesan.svg" download>Lockup</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Indicadores -->
+        <article class="card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div class="lockup-inline" style="--mark-primary:#144D80; --mark-accent:#1D6FB8;">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-indicadores"></use></svg>
+              <div>
+                <div style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: #144D80;">Indicadores</div>
+                <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: #1D6FB8;">DSAN <span style="color: #64748B;">· ARPE</span></div>
+              </div>
+            </div>
+            <span class="badge badge-pending">Consolidação Visual</span>
+          </div>
+          <p class="card-subtitle">
+            <strong>Monitoramento Regulatório e Painéis de Desempenho.</strong> Eixo regulatório com colunas ascendentes e nó de aferição para acompanhamento executivo e técnico.
+          </p>
+          <div class="app-frame-topbar" style="border-radius: var(--dsan-radius-sm); min-block-size: 3rem;">
+            <div class="app-frame-brand">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-indicadores"></use></svg>
+              <span style="font-weight: 700; font-size: 0.95rem;">Indicadores</span>
+              <span style="color: #475569;">|</span>
+              <span style="font-size: 0.72rem; color: #94A3B8; letter-spacing: 0.05em;">DSAN · ARPE</span>
+            </div>
+            <div style="display: flex; gap: 0.4rem;">
+              <a class="dl-link" href="assets/svg/products/icon-indicadores.svg" download>Ícone SVG</a>
+              <a class="dl-link" href="assets/svg/products/lockup-indicadores.svg" download>Lockup</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Hub DSAN -->
+        <article class="card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div class="lockup-inline" style="--mark-primary:#144D80; --mark-accent:#1D6FB8;">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-hub"></use></svg>
+              <div>
+                <div style="font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; color: #144D80;">Hub <span style="color: #1D6FB8;">DSAN</span></div>
+                <div style="font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; color: #64748B;">DSAN · ARPE</div>
+              </div>
+            </div>
+            <span class="badge badge-pending">Visão Futura</span>
+          </div>
+          <p class="card-subtitle">
+            <strong>Portal Centralizador de Soluções, Automações e Dashboards.</strong> Três módulos estruturais integrados a um núcleo inteligente no quadrante superior direito (espelhando o símbolo-mãe da DSAN).
+          </p>
+          <div class="app-frame-topbar" style="border-radius: var(--dsan-radius-sm); min-block-size: 3rem;">
+            <div class="app-frame-brand">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-hub"></use></svg>
+              <span style="font-weight: 700; font-size: 0.95rem;">Hub <span style="color: #60A5FA;">DSAN</span></span>
+              <span style="color: #475569;">|</span>
+              <span style="font-size: 0.72rem; color: #94A3B8; letter-spacing: 0.05em;">DSAN · ARPE</span>
+            </div>
+            <div style="display: flex; gap: 0.4rem;">
+              <a class="dl-link" href="assets/svg/products/icon-hub-dsan.svg" download>Ícone SVG</a>
+              <a class="dl-link" href="assets/svg/products/lockup-hub-dsan.svg" download>Lockup</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04. SISTEMA CROMÁTICO (INSTITUCIONAL + SEMÂNTICO DO SANEAMENTO)
+         ====================================================================== -->
+    <section id="cores" class="brand-section" aria-labelledby="sec-04-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">04 · PALETA DE CORES &amp; TOKENS CSS</span>
+          <h2 id="sec-04-title" class="section-title">Cores Institucionais vs. Cores Semânticas do Saneamento</h2>
+          <p class="section-desc">
+            <strong>Regra fundamental:</strong> A estrutura da interface utiliza apenas a <strong>Dupla de Azuis Institucionais</strong> e a escala neutra <strong>Slate</strong>. Verde, Teal, Índigo, Marrom, Âmbar e Vermelho são 100% reservados para representar dados reais do saneamento e status técnicos. <em>Clique em qualquer cartão para copiar o código.</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- A. Institucional -->
+      <div>
+        <h3 class="card-title" style="margin-block-end: 0.65rem;">A. Paleta Institucional DSAN · ARPE</h3>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy-value="#0B1E33" data-copy-label="Navy 950 (Topbar)">
+            <div class="swatch-color" style="background-color: #0B1E33;">
+              <span class="swatch-contrast">AAA · 16.8:1 c/ branco</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Marinho Topbar (Navy 950)</span>
+              <span class="swatch-token">--dsan-navy-950</span>
+              <div class="swatch-codes">
+                <span>HEX: #0B1E33 · RGB: 11, 30, 51</span>
+                <span>CMYK (PDF): 95, 75, 45, 55</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#144D80" data-copy-label="Brand Deep">
+            <div class="swatch-color" style="background-color: #144D80;">
+              <span class="swatch-contrast">AAA · 8.6:1 c/ branco</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Azul Regulatório Profundo</span>
+              <span class="swatch-token">--dsan-brand-deep</span>
+              <div class="swatch-codes">
+                <span>HEX: #144D80 · RGB: 20, 77, 128</span>
+                <span>CMYK (PDF): 90, 60, 18, 10</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#1D6FB8" data-copy-label="Brand Primary">
+            <div class="swatch-color" style="background-color: #1D6FB8;">
+              <span class="swatch-contrast">AA · 5.2:1 c/ branco</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Azul Técnico DSAN (Ação)</span>
+              <span class="swatch-token">--dsan-brand</span>
+              <div class="swatch-codes">
+                <span>HEX: #1D6FB8 · RGB: 29, 111, 184</span>
+                <span>CMYK (PDF): 85, 45, 0, 0</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#EFF6FC" data-copy-label="Brand Soft">
+            <div class="swatch-color" style="background-color: #EFF6FC;">
+              <span class="swatch-contrast">14.2:1 c/ texto #0F172A</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Superfície Informativa Suave</span>
+              <span class="swatch-token">--dsan-brand-soft</span>
+              <div class="swatch-codes">
+                <span>HEX: #EFF6FC · RGB: 239, 246, 252</span>
+                <span>Substitui cards pretos de aviso</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- B. Semântica de Saneamento -->
+      <div>
+        <h3 class="card-title" style="margin-block-end: 0.65rem;">B. Domínio do Saneamento (Sistemas SAA/SES &amp; Operadores Urbano/Rural)</h3>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy-value="var(--dsan-saa)" data-copy-label="SAA — Água">
+            <div class="swatch-color" style="background-color: #1D6FB8;">
+              <span class="swatch-contrast">SAA · Água</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">SAA — Abastecimento de Água</span>
+              <span class="swatch-token">--dsan-saa (#1D6FB8)</span>
+              <div class="swatch-codes">
+                <span>Fundo suave: #EBF5FF</span>
+                <span>Pins, gráficos, filtros e badges SAA</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="var(--dsan-ses)" data-copy-label="SES — Esgoto">
+            <div class="swatch-color" style="background-color: #795548;">
+              <span class="swatch-contrast">AA · 6.5:1 · SES</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">SES — Esgotamento Sanitário</span>
+              <span class="swatch-token">--dsan-ses (#795548)</span>
+              <div class="swatch-codes">
+                <span>CMYK: 35, 55, 62, 30 · Suave: #F6F1EE</span>
+                <span>Pins, clusters, gráficos e badges SES</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#0D9488" data-copy-label="Concessionária AQUA">
+            <div class="swatch-color" style="background-color: #0D9488;">
+              <span class="swatch-contrast">MRAE-II · AQUA</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Concessionária AQUA</span>
+              <span class="swatch-token">--dsan-op-aqua (#0D9488)</span>
+              <div class="swatch-codes">
+                <span>CMYK: 82, 12, 48, 0 · RMR–Pajeú</span>
+                <span>Séries comparativas em dashboards</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#4F46E5" data-copy-label="Concessionária VITA">
+            <div class="swatch-color" style="background-color: #4F46E5;">
+              <span class="swatch-contrast">MRAE-I · VITA</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Concessionária VITA</span>
+              <span class="swatch-token">--dsan-op-vita (#4F46E5)</span>
+              <div class="swatch-codes">
+                <span>CMYK: 76, 72, 0, 0 · Sertão</span>
+                <span>Contraste nítido c/ SAA, SES e AQUA</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#3F6212" data-copy-label="Saneamento Rural (GERU)">
+            <div class="swatch-color" style="background-color: #3F6212;">
+              <span class="swatch-contrast">AAA · 7.3:1 · Rural</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Saneamento Rural (GERU / SISAR)</span>
+              <span class="swatch-token">--dsan-op-rural (#3F6212)</span>
+              <div class="swatch-codes">
+                <span>CMYK: 68, 28, 95, 18 · Suave: #F7FEE7</span>
+                <span>Diferenciação Urbano vs. Rural</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- C. Status Técnicos & Neutros -->
+      <div>
+        <h3 class="card-title" style="margin-block-end: 0.65rem;">C. Status de Vistoria / Operação &amp; Superfícies Neutras</h3>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy-value="#15803D" data-copy-label="Status Conforme">
+            <div class="swatch-color" style="background-color: #15803D;">
+              <span class="swatch-contrast">AA · 5.0:1 · Conforme</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Conforme / Operante</span>
+              <span class="swatch-token">--dsan-status-ok (#15803D)</span>
+              <div class="swatch-codes"><span>Bg: #F0FDF4 · Borda: #86EFAC</span></div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#B45309" data-copy-label="Status Divergente">
+            <div class="swatch-color" style="background-color: #B45309;">
+              <span class="swatch-contrast">AA · 5.0:1 · Divergente</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Divergente / Alerta Técnico</span>
+              <span class="swatch-token">--dsan-status-warn (#B45309)</span>
+              <div class="swatch-codes"><span>Bg: #FFFBEB · Borda: #FCD34D</span></div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#DC2626" data-copy-label="Status Inoperante">
+            <div class="swatch-color" style="background-color: #DC2626;">
+              <span class="swatch-contrast">AA · 4.8:1 · Crítico</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Inoperante / Bem Inexistente</span>
+              <span class="swatch-token">--dsan-status-danger (#DC2626)</span>
+              <div class="swatch-codes"><span>Bg: #FEF2F2 · Borda: #FCA5A5</span></div>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy-value="#0F172A" data-copy-label="Texto Principal Slate 900">
+            <div class="swatch-color" style="background-color: #0F172A;">
+              <span class="swatch-contrast">AAA · 17.8:1 c/ branco</span>
+            </div>
+            <div class="swatch-body">
+              <span class="swatch-name">Texto Primário (Slate 900)</span>
+              <span class="swatch-token">--dsan-text (#0F172A)</span>
+              <div class="swatch-codes"><span>Bg página: #F8FAFC · Borda: #E2E8F0</span></div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05. TIPOGRAFIA, ICONOGRAFIA & COMPONENTES BASE
+         ====================================================================== -->
+    <section id="tipografia-ui" class="brand-section" aria-labelledby="sec-05-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">05 · TIPOGRAFIA &amp; LINGUAGEM DE INTERFACE</span>
+          <h2 id="sec-05-title" class="section-title">Geist + Geist Mono, Iconografia Linear &amp; Geometria Contida</h2>
+          <p class="section-desc">
+            Oficializa o par tipográfico já validado no GeoSAN para todas as soluções web e relatórios PDF gerados, eliminando excesso de <code>CAIXA ALTA</code> em títulos e padronizando cantos técnicos (<code>8px</code> em controles e <code>12px</code> em cards).
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Escala Tipográfica -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 0.9rem;">
+          <h3 class="card-title">Família Sans-Serif: Geist (UI, Títulos e Relatórios)</h3>
+          <div style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--dsan-border);">
+            <div style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em;">Título de Página · 22–24px Bold</div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--dsan-text-muted);">Sentence Case obrigatório (sem ALL-CAPS longos)</span>
+          </div>
+          <div style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--dsan-border);">
+            <div style="font-size: 1.0625rem; font-weight: 600;">Cabeçalho de Card / Gaveta · 17–18px SemiBold</div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--dsan-text-muted);">Hierarquia limpa para seções de formulário e modais</span>
+          </div>
+          <div>
+            <div style="font-size: 0.9375rem; color: var(--dsan-text-secondary);">Corpo Técnico e Inputs Mobile · 15–16px Regular</div>
+            <span class="mono" style="font-size: 0.75rem; color: var(--dsan-text-muted);">Fallback editores: Inter → Segoe UI → system-ui</span>
+          </div>
+        </div>
+
+        <!-- Monospace & Dados Tabulares -->
+        <div class="card" style="display: flex; flex-direction: column; gap: 0.9rem;">
+          <h3 class="card-title">Família Monoespaçada: Geist Mono (Códigos, GIS e KPIs)</h3>
+          <p class="card-subtitle">
+            Obrigatória para <strong>Código Único de Instalação Pai</strong>, coordenadas geográficas, contadores tabulares (<code>tabular-nums</code>), protocolos e versões.
+          </p>
+          <div style="background-color: var(--dsan-surface-muted); border: 1px solid var(--dsan-border); border-radius: var(--dsan-radius-sm); padding: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem;" class="mono">
+            <div style="font-size: 0.8125rem;"><strong>COD_BEM_PAI:</strong> <span style="color: var(--dsan-brand-deep);">PE-VITA-SAA-0398-ETA</span></div>
+            <div style="font-size: 0.8125rem;"><strong>COORD_SIRGAS:</strong> -8.047562, -34.876964</div>
+            <div style="font-size: 0.8125rem;"><strong>ATIVOS_PROD:</strong> 20.657 (3.472 pais / 17.185 filhos)</div>
+          </div>
+          <p class="card-subtitle" style="font-size: 0.8125rem;">
+            <strong>Iconografia padrão:</strong> biblioteca <code>lucide-react</code> (traço linear <code>1.75px–2px</code>), sempre acompanhada de rótulo visível ou <code>aria-label</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Vitrine de Componentes Padronizados -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <h3 class="card-title">Componentes Base Unificados (Acessibilidade WCAG 1.4.1 — Cor + Forma/Texto)</h3>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+          <button type="button" class="btn btn-primary">Ação Primária DSAN</button>
+          <button type="button" class="btn btn-secondary">Ação Secundária</button>
+          <button type="button" class="btn btn-primary" disabled>Desabilitado</button>
+          <span style="inline-size: 1px; block-size: 1.5rem; background: var(--dsan-border);" aria-hidden="true"></span>
+          <span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA · Água</span>
+          <span class="badge badge-ses"><span class="badge-dot" aria-hidden="true"></span>SES · Esgoto</span>
+          <span class="badge badge-ok">✓ Conforme</span>
+          <span class="badge badge-warn">! Divergente</span>
+          <span class="badge badge-danger">✕ Inoperante</span>
+          <span class="badge badge-pending">• Pendente</span>
+        </div>
+
+        <div class="dsan-callout">
+          <div class="dsan-callout-title">ℹ Diretriz de Superfície Informativa (Substituto Oficial de Cards Escuros)</div>
+          <p style="font-size: 0.875rem; color: var(--dsan-text-secondary);">
+            Orientações técnicas, instruções de campo e avisos regulatórios devem utilizar <code>--dsan-brand-soft</code> (<code>#EFF6FC</code>) com filete lateral <code>#144D80</code>. Isso preserva a legibilidade sob luz solar e reserva o Azul Marinho escuro exclusivamente para a barra superior do App Shell.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         06. PROVAS REAIS DE APLICAÇÃO (ABAS INTERATIVAS)
+         ====================================================================== -->
+    <section id="provas-reais" class="brand-section" aria-labelledby="sec-06-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">06 · TESTES E APLICAÇÕES REAIS</span>
+          <h2 id="sec-06-title" class="section-title">Provas Práticas: Novo InspeSAN, App Shell GeoSAN/Hub &amp; Relatório PDF</h2>
+          <p class="section-desc">
+            Validação do sistema visual nos três cenários prioritários da diretoria. Navegue pelas abas abaixo para interagir com cada aplicação.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="proofs-tabs-bar" role="tablist" aria-label="Provas reais da identidade visual DSAN">
+          <button type="button" role="tab" id="tab-inspesan" aria-selected="true" tabindex="0">
+            1. Redesign InspeSAN ("Meio-Termo")
+          </button>
+          <button type="button" role="tab" id="tab-geosan-hub" aria-selected="false" tabindex="-1">
+            2. App Shell GeoSAN, Indicadores &amp; Hub
+          </button>
+          <button type="button" role="tab" id="tab-pdf" aria-selected="false" tabindex="-1">
+            3. Relatório Técnico A4 / PDF Gerado
+          </button>
+        </div>
+
+        <!-- ABA 1: REDESIGN DO INSPESAN -->
+        <div role="tabpanel" aria-labelledby="tab-inspesan">
+          <div class="tabpanel-inner" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <!-- Resumo do que melhorou em relação à tela antiga do Inventory -->
+            <div class="grid-3">
+              <div style="padding: 0.75rem 0.9rem; background: var(--dsan-bg); border: 1px solid var(--dsan-border); border-radius: var(--dsan-radius-sm); font-size: 0.8125rem;">
+                <strong style="color: var(--dsan-brand-deep);">✓ Presença CTI/ARPE mantida:</strong> Barra superior em Marinho Profundo (<code>#0B1E33</code>), porém com novo ícone vetorial e título limpo <code>InspeSAN</code> sem caixa-alta exagerada.
+              </div>
+              <div style="padding: 0.75rem 0.9rem; background: var(--dsan-bg); border: 1px solid var(--dsan-border); border-radius: var(--dsan-radius-sm); font-size: 0.8125rem;">
+                <strong style="color: var(--dsan-brand-deep);">✓ Fim dos blocos pretos pesados:</strong> O card preto de <em>Diretrizes</em> e o botão preto <em>Sistema SAA</em> deram lugar ao callout claro <code>#EFF6FC</code> e seleção semântica (Azul SAA / Marrom SES).
+              </div>
+              <div style="padding: 0.75rem 0.9rem; background: var(--dsan-bg); border: 1px solid var(--dsan-border); border-radius: var(--dsan-radius-sm); font-size: 0.8125rem;">
+                <strong style="color: var(--dsan-brand-deep);">✓ Harmonia com o GeoSAN:</strong> Mesmo botão primário <code>#1D6FB8</code>, cantos contidos de <code>8px/12px</code>, tipografia <code>Geist</code> e chancela <code>GEDI · DSAN</code>.
+              </div>
+            </div>
+
+            <!-- Mockup Interativo Fiel da Tela Iniciar Vistoria -->
+            <div class="app-frame">
+              <div class="app-frame-topbar">
+                <div class="app-frame-brand">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-inspesan"></use></svg>
+                  <div style="display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+                    <span style="font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em;">Inspe<span style="color: #60A5FA;">SAN</span></span>
+                    <span style="color: #334155;" aria-hidden="true">|</span>
+                    <span style="font-size: 0.8125rem; color: #CBD5E1;">Vistoria dos Bens Reversíveis</span>
+                    <span class="mono" style="font-size: 0.7rem; color: #94A3B8; padding: 0.1rem 0.4rem; background: var(--dsan-navy-900); border-radius: 4px;">DSAN · ARPE</span>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                  <span class="status-sync-pill"><span class="badge-dot" aria-hidden="true"></span>Sincronizado</span>
+                  <button type="button" class="btn-danger-subtle">Sair</button>
+                </div>
+              </div>
+
+              <div class="inspesan-body">
+                <!-- Coluna Esquerda: Formulário Principal -->
+                <form id="inspesan-demo-form" class="card form-stack">
+                  <div>
+                    <h3 style="font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--dsan-text);">Iniciar Vistoria Técnica</h3>
+                    <p style="font-size: 0.875rem; color: var(--dsan-text-secondary); margin-block-start: 0.2rem;">
+                      Configure os parâmetros regulatórios de campo para inspecionar os ativos do município.
+                    </p>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="demo-vistoriador">
+                      <span>Vistoriador Responsável</span>
+                      <span class="field-hint">Autenticado via sessão</span>
+                    </label>
+                    <input id="demo-vistoriador" class="field-control" type="text" value="Cícero Soares · GFIS / DSAN" readonly>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="demo-municipio">
+                      <span>Município Fiscalizado <span style="color: var(--dsan-status-danger);">*</span></span>
+                      <span class="field-hint mono">185 territórios</span>
+                    </label>
+                    <select id="demo-municipio" class="field-control">
+                      <option value="Petrolina (MRAE-I · VITA)">Petrolina — RD Sertão do São Francisco (MRAE-I · VITA)</option>
+                      <option value="Recife (MRAE-II · AQUA)">Recife — RD Metropolitana (MRAE-II · AQUA)</option>
+                      <option value="Caruaru (MRAE-II · AQUA)">Caruaru — RD Agreste Central (MRAE-II · AQUA)</option>
+                      <option value="Serra Talhada (MRAE-I · VITA)">Serra Talhada — RD Sertão do Pajeú (MRAE-I · VITA)</option>
+                    </select>
+                  </div>
+
+                  <fieldset style="border: none;" class="field-group">
+                    <legend class="field-label" style="margin-block-end: 0.35rem; inline-size: 100%;">
+                      <span>Sistema de Saneamento <span style="color: var(--dsan-status-danger);">*</span></span>
+                      <span class="field-hint">Clique para alternar</span>
+                    </legend>
+                    <div class="service-selector">
+                      <label class="service-option is-saa">
+                        <input type="radio" name="demo-servico" value="SAA (Água)" checked>
+                        <span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA</span>
+                        <span class="service-opt-title">Sistema SAA</span>
+                        <span class="service-opt-sub">Abastecimento de Água</span>
+                      </label>
+
+                      <label class="service-option is-ses">
+                        <input type="radio" name="demo-servico" value="SES (Esgoto)">
+                        <span class="badge badge-ses"><span class="badge-dot" aria-hidden="true"></span>SES</span>
+                        <span class="service-opt-title">Sistema SES</span>
+                        <span class="service-opt-sub">Esgotamento Sanitário</span>
+                      </label>
+
+                      <label class="service-option is-both">
+                        <input type="radio" name="demo-servico" value="Ambos (SAA + SES)">
+                        <span class="badge badge-pending">SAA + SES</span>
+                        <span class="service-opt-title">Ambos</span>
+                        <span class="service-opt-sub">Vistoria Integrada</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <button type="submit" class="btn btn-primary" style="inline-size: 100%; min-block-size: 2.75rem;">
+                    Iniciar Vistoria Cadastral →
+                  </button>
+                </form>
+
+                <!-- Coluna Direita: Orientação Clara + Sessões + Backup Offline -->
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div class="dsan-callout">
+                    <div class="dsan-callout-title">Diretrizes de Vistoria em Campo</div>
+                    <p style="font-size: 0.8125rem; color: var(--dsan-text-secondary); margin-block-end: 0.65rem;">
+                      Inspeções técnicas verificam a existência física e a condição operacional real dos ativos reversíveis outorgados.
+                    </p>
+                    <ol style="display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8125rem; color: var(--dsan-text);" class="mono">
+                      <li>1. Selecione o município e o escopo (SAA/SES).</li>
+                      <li>2. Inspecione cada instalação pai e equipamentos.</li>
+                      <li>3. Registre Conformidade ou Divergência + fotos.</li>
+                      <li>4. Sincronize ou exporte o Relatório PDF oficial.</li>
+                    </ol>
+                  </div>
+
+                  <div class="card">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-block-end: 0.5rem;">
+                      <h4 class="card-title" style="margin: 0; font-size: 0.9375rem;">Sessões de Vistoria Ativas</h4>
+                      <span class="badge badge-pending">Persistência Local</span>
+                    </div>
+                    <p style="font-size: 0.8125rem; color: var(--dsan-text-muted);">
+                      Nenhuma sessão pendente neste dispositivo. As mídias e apontamentos ficam protegidos em <code>IndexedDB</code> para operação offline em campo.
+                    </p>
+                  </div>
+
+                  <div class="card">
+                    <h4 class="card-title" style="font-size: 0.9375rem;">Sincronização &amp; Pacote Offline</h4>
+                    <p style="font-size: 0.8125rem; color: var(--dsan-text-secondary); margin-block-end: 0.75rem;">
+                      Exporte ou importe pacotes locais de vistoria em áreas rurais sem cobertura de rede.
+                    </p>
+                    <button type="button" class="btn btn-secondary" style="inline-size: 100%; font-size: 0.8125rem;">
+                      Importar / Exportar Arquivo de Sessão (.json)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-frame-footer">
+                <span><strong>DSAN · ARPE</strong> — Diretoria de Saneamento · Coordenadoria de Saneamento (CSAN)</span>
+                <span class="mono">Desenvolvido por GEDI · DSAN · v2.1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 2: APP SHELL GEOSAN, INDICADORES E VISÃO DO HUB DSAN -->
+        <div role="tabpanel" aria-labelledby="tab-geosan-hub" hidden="until-found">
+          <div class="tabpanel-inner" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- App Shell GeoSAN -->
+            <div class="app-frame">
+              <div class="app-frame-topbar">
+                <div class="app-frame-brand">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+                  <div style="display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+                    <span style="font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em;">Geo<span style="color: #60A5FA;">SAN</span></span>
+                    <span style="color: #334155;" aria-hidden="true">|</span>
+                    <span style="font-size: 0.8125rem; color: #CBD5E1;">Consulta Geográfica de Sistemas de Saneamento</span>
+                    <span class="mono" style="font-size: 0.7rem; color: #94A3B8; padding: 0.1rem 0.4rem; background: var(--dsan-navy-900); border-radius: 4px;">DSAN · ARPE</span>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="badge-version">Perfil: GESTOR (CSAN)</span>
+                </div>
+              </div>
+
+              <div style="padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
+                <!-- KPIs unificados com Indicadores -->
+                <div class="kpi-row">
+                  <div class="kpi-box">
+                    <div class="kpi-label">Bens Reversíveis em Produção</div>
+                    <div class="kpi-val">20.657</div>
+                    <span class="badge badge-saa" style="margin-block-start: 0.35rem;">Base v1.1.1 auditada</span>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">Instalações Pai Georreferenciadas</div>
+                    <div class="kpi-val">3.472</div>
+                    <span style="font-size: 0.75rem; color: var(--dsan-text-muted);">+ 17.185 equipamentos filhos</span>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">Cobertura Territorial (12 RDs)</div>
+                    <div class="kpi-val">185</div>
+                    <span style="font-size: 0.75rem; color: var(--dsan-text-muted);">184 municípios + F. de Noronha</span>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">Taxa de Operacionalidade</div>
+                    <div class="kpi-val" style="color: var(--dsan-status-ok);">91,4%</div>
+                    <span class="badge badge-ok" style="margin-block-start: 0.35rem;">✓ VITA + AQUA</span>
+                  </div>
+                </div>
+
+                <!-- Simulação de Mapa e Convenções Cartográficas -->
+                <div class="map-canvas-mock">
+                  <div class="map-floating-bar">
+                    <span style="font-size: 0.75rem; font-weight: 600; color: var(--dsan-text);">Filtros Ativos:</span>
+                    <span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA · Água</span>
+                    <span class="badge badge-ses"><span class="badge-dot" aria-hidden="true"></span>SES · Esgoto</span>
+                    <span class="badge" style="background: #F0FDFA; border-color: #99F6E4; color: #0F766E;">AQUA (MRAE-II)</span>
+                    <span class="badge" style="background: #EEF2FF; border-color: #C7D2FE; color: #4338CA;">VITA (MRAE-I)</span>
+                  </div>
+
+                  <div class="map-cluster-demo" aria-label="Demonstração de pins SAA, SES e Cluster Misto">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.35rem;">
+                      <span class="pin-chip" style="background-color: #1D6FB8;">SAA</span>
+                      <span style="font-size: 0.75rem; font-weight: 600;">Pin Água (#1D6FB8)</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.35rem;">
+                      <span class="pin-chip" style="background-color: #795548;">SES</span>
+                      <span style="font-size: 0.75rem; font-weight: 600;">Pin Esgoto (#795548)</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.35rem;">
+                      <span class="pin-chip" style="inline-size: 2.75rem; block-size: 2.75rem; background: conic-gradient(#1D6FB8 0 50%, #795548 50% 100%);">48</span>
+                      <span style="font-size: 0.75rem; font-weight: 600;">Cluster Misto Cônico</span>
+                    </div>
+                  </div>
+
+                  <div style="font-size: 0.75rem; color: var(--dsan-text-secondary); text-align: end;">
+                    Malha das 12 RDs com borda <code>#0F172A</code> · Painéis flutuantes com <code>backdrop-blur</code>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-frame-footer">
+                <span><strong>GeoSAN · DSAN/ARPE</strong> — Fonte única georreferenciada de bens reversíveis</span>
+                <span class="mono">Desenvolvido por GEDI · DSAN</span>
+              </div>
+            </div>
+
+            <!-- Preview compacto de como as soluções se encaixarão no futuro Hub DSAN -->
+            <div class="card" style="background-color: var(--dsan-bg);">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-end: 0.875rem;">
+                <div>
+                  <h4 class="card-title" style="margin: 0;">Preparação Natural para o Futuro Hub DSAN</h4>
+                  <p class="card-subtitle" style="font-size: 0.8125rem;">Com os ícones irmãos e o mesmo App Shell consolidados, o futuro Hub apenas unifica o ponto de entrada:</p>
+                </div>
+                <span class="badge badge-saa">Visão de Convergência</span>
+              </div>
+              <div class="grid-3">
+                <div class="card" style="padding: 1rem; display: flex; align-items: center; gap: 0.85rem;">
+                  <svg width="36" height="36" viewBox="0 0 48 48" style="--mark-primary:#144D80;--mark-accent:#1D6FB8;" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #144D80;">Geo<span style="color:#1D6FB8;">SAN</span></div>
+                    <div style="font-size: 0.75rem; color: var(--dsan-text-muted);">Mapa e cadastro de 20.657 bens</div>
+                  </div>
+                </div>
+                <div class="card" style="padding: 1rem; display: flex; align-items: center; gap: 0.85rem;">
+                  <svg width="36" height="36" viewBox="0 0 48 48" style="--mark-primary:#144D80;--mark-accent:#1D6FB8;" aria-hidden="true"><use href="#sym-inspesan"></use></svg>
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #144D80;">Inspe<span style="color:#1D6FB8;">SAN</span></div>
+                    <div style="font-size: 0.75rem; color: var(--dsan-text-muted);">Coleta e vistorias técnicas em campo</div>
+                  </div>
+                </div>
+                <div class="card" style="padding: 1rem; display: flex; align-items: center; gap: 0.85rem;">
+                  <svg width="36" height="36" viewBox="0 0 48 48" style="--mark-primary:#144D80;--mark-accent:#1D6FB8;" aria-hidden="true"><use href="#sym-indicadores"></use></svg>
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #144D80;">Indicadores</div>
+                    <div style="font-size: 0.75rem; color: var(--dsan-text-muted);">KPIs operacionais e regulatórios</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA 3: RELATÓRIO TÉCNICO PDF A4 GERADO PELO SISTEMA -->
+        <div role="tabpanel" aria-labelledby="tab-pdf" hidden="until-found">
+          <div class="tabpanel-inner" style="background-color: var(--dsan-surface-muted);">
+            <div class="pdf-sheet" aria-label="Modelo de Relatório Técnico A4 exportado em PDF">
+              <div class="pdf-header-band">
+                <div style="display: flex; align-items: center; gap: 0.875rem;">
+                  <svg width="42" height="42" viewBox="0 0 48 48" style="--mark-primary:#FFFFFF; --mark-accent:#7CC0F8;" aria-hidden="true">
+                    <use href="#sym-dsan"></use>
+                  </svg>
+                  <div>
+                    <div style="font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em;">DSAN · ARPE — Relatório Técnico de Vistoria</div>
+                    <div style="font-size: 0.78rem; color: #BFDBFE;">Coordenadoria de Saneamento (CSAN) · Gerência de Fiscalização (GFIS)</div>
+                  </div>
+                </div>
+                <div style="text-align: end;" class="mono">
+                  <div style="font-size: 0.78rem; font-weight: 600;">REL-INSPESAN-2026-0142</div>
+                  <div style="font-size: 0.72rem; color: #BFDBFE;">Emitido via InspeSAN v2.1</div>
+                </div>
+              </div>
+
+              <div class="pdf-body">
+                <div class="pdf-meta-grid">
+                  <div>
+                    <div style="font-size: 0.72rem; color: var(--dsan-text-muted);">Município / RD</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Petrolina · Sertão do São Francisco</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.72rem; color: var(--dsan-text-muted);">Recorte / Concessionária</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">MRAE-I · VITA</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.72rem; color: var(--dsan-text-muted);">Responsável Técnico</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Cícero Soares (GFIS/DSAN)</div>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.72rem; color: var(--dsan-text-muted);">Resumo da Sessão</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;" class="mono">12 Conformes · 2 Diverg. · 1 Crítico</div>
+                  </div>
+                </div>
+
+                <!-- Tabela Responsiva Semântica (Modern Web Guidance responsive-table) -->
+                <div tabindex="0" role="region" aria-labelledby="pdf-table-caption" class="table-wrapper">
+                  <table class="dsan-table">
+                    <caption id="pdf-table-caption">Registro Consolidado de Inspeção de Bens Reversíveis</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Código Único</th>
+                        <th scope="col">Ativo / Instalação</th>
+                        <th scope="col">Sistema</th>
+                        <th scope="col">Condição Verificada</th>
+                        <th scope="col">Apontamento Técnico</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">PE-VITA-0398</th>
+                        <td>ETA Petrolina Centro — Conjunto Motobomba 01</td>
+                        <td><span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA</span></td>
+                        <td><span class="badge badge-ok">✓ Conforme</span></td>
+                        <td>Operação normal, plaqueta patrimonial aferida e 3 fotos anexas.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">PE-VITA-0412</th>
+                        <td>Reservatório Apoiado RAP-02 (2.500 m³)</td>
+                        <td><span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA</span></td>
+                        <td><span class="badge badge-warn">! Divergente</span></td>
+                        <td>Divergência de macromedidor em relação à planilha base CSAN.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">PE-VITA-0891</th>
+                        <td>Estação Elevatória de Esgoto EEE-Bairro Areia Branca</td>
+                        <td><span class="badge badge-ses"><span class="badge-dot" aria-hidden="true"></span>SES</span></td>
+                        <td><span class="badge badge-danger">✕ Inoperante</span></td>
+                        <td>Painel elétrico de acionamento desativado para manutenção corretiva.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block-start: 0.75rem; border-block-start: 1px solid var(--dsan-border); font-size: 0.75rem; color: var(--dsan-text-muted);">
+                  <span>Agência de Regulação de Pernambuco (ARPE) · Diretoria de Saneamento (DSAN)</span>
+                  <span class="mono">Padrão Gráfico GEDI · DSAN · Página 1 de 1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. MANUAL DE REGRAS DE USO (PERMITIDO VS. PROIBIDO)
+         ====================================================================== -->
+    <section id="regras" class="brand-section" aria-labelledby="sec-07-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">07 · GOVERNANÇA VISUAL &amp; REGRAS DE USO</span>
+          <h2 id="sec-07-title" class="section-title">Boas Práticas e Usos Proibidos nas Soluções da DSAN</h2>
+          <p class="section-desc">
+            Checklist rápido de revisão visual para qualquer nova tela, dashboard ou relatório desenvolvido pelas equipes da DSAN.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="rule-card is-do">
+          <span class="badge badge-ok" style="margin-block-end: 0.5rem;">✓ Uso Correto</span>
+          <h3 class="card-title">Usar a Barra Superior Marinho (#0B1E33) com Corpo 100% Claro</h3>
+          <p class="card-subtitle">
+            Garante reconhecimento imediato de sistema oficial da DSAN/ARPE no topo, enquanto toda a área de trabalho mantém fundo <code>#F8FAFC</code> e cards brancos limpos.
+          </p>
+        </div>
+
+        <div class="rule-card is-dont">
+          <span class="badge badge-danger" style="margin-block-end: 0.5rem;">✕ Uso Proibido</span>
+          <h3 class="card-title">Espalhar Cards Pretos ou Marinhos Pesados no Conteúdo</h3>
+          <p class="card-subtitle">
+            Nunca usar blocos escuros sólidos para avisos, instruções ou botões de filtro selecionados no meio da página — eles competem com o CTA primário e prejudicam a leitura sob sol forte.
+          </p>
+        </div>
+
+        <div class="rule-card is-do">
+          <span class="badge badge-ok" style="margin-block-end: 0.5rem;">✓ Uso Correto</span>
+          <h3 class="card-title">Reservar Cores Fora do Azul Estritamente para Dados</h3>
+          <p class="card-subtitle">
+            Quando o usuário enxerga Marrom (<code>#795548</code>), Teal (<code>#0D9488</code>), Verde (<code>#15803D</code>) ou Vermelho (<code>#DC2626</code>), ele sabe que aquilo representa Esgoto (SES), Concessionária ou Status Técnico.
+          </p>
+        </div>
+
+        <div class="rule-card is-dont">
+          <span class="badge badge-danger" style="margin-block-end: 0.5rem;">✕ Uso Proibido</span>
+          <h3 class="card-title">Criar Logos Coloridos Diferentes para Gerências ou Apps</h3>
+          <p class="card-subtitle">
+            Não atribuir ícones verdes, roxos ou laranjas para diferenciar o InspeSAN, o Indicadores ou as gerências (GEDI, GERU, GFIS, GEOP). A diferenciação é feita pela geometria do ícone e pela sigla tipográfica.
+          </p>
+        </div>
+
+        <div class="rule-card is-do">
+          <span class="badge badge-ok" style="margin-block-end: 0.5rem;">✓ Uso Correto</span>
+          <h3 class="card-title">Aplicar Geist Mono em Códigos, Coordenadas e Contadores</h3>
+          <p class="card-subtitle">
+            Facilita auditoria visual e comparação linha a linha de códigos patrimoniais, coordenadas geográficas e métricas numéricas em tabelas e cards de KPI.
+          </p>
+        </div>
+
+        <div class="rule-card is-dont">
+          <span class="badge badge-danger" style="margin-block-end: 0.5rem;">✕ Uso Proibido</span>
+          <h3 class="card-title">Usar Cor Isolada sem Ícone/Texto ou Títulos em CAIXA ALTA</h3>
+          <p class="card-subtitle">
+            Todo status deve combinar cor + símbolo/rótulo textual (acessibilidade para daltônicos e impressão P&amp;B). Evite frases inteiras em <code>UPPERCASE</code> e bordas arredondadas acima de <code>12px</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-frame-footer" style="max-inline-size: 82rem; margin-inline: auto; border-radius: var(--dsan-radius-md) var(--dsan-radius-md) 0 0;">
+    <span><strong>DSAN · ARPE</strong> — Manual de Identidade Visual &amp; Design System v1.0</span>
+    <span class="mono">Arquitetura e Tokens mantidos por GEDI · Diretoria de Saneamento</span>
+  </footer>
+
+  <!-- Região ARIA Live para feedback de cópia de tokens -->
+  <div id="copy-toast" class="toast-live" role="status" aria-live="polite"></div>
+
+  <script src="scripts/brandbook.js"></script>
+</body>
+</html>

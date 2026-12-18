@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" fill="none" role="img" aria-label="Indicadores — DSAN · ARPE">
+  <g transform="translate(8, 8)">
+    <path d="M7 9V35C7 38.866 10.134 42 14 42H41" stroke="#144D80" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="25" width="5.6" height="10" rx="2" fill="#144D80"/>
+    <rect x="23" y="18" width="5.6" height="17" rx="2" fill="#144D80"/>
+    <rect x="32" y="11" width="5.6" height="24" rx="2" fill="#1D6FB8"/>
+    <circle cx="16.8" cy="15" r="3.4" fill="#1D6FB8"/>
+  </g>
+  <text x="66" y="34" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.03em" fill="#144D80">Indicadores</text>
+  <text x="67" y="50" font-family="'Geist', 'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em" fill="#1D6FB8">DSAN <tspan fill="#64748B">· ARPE</tspan></text>
+</svg>

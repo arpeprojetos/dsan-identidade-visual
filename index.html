@@ -81,12 +81,13 @@
   <nav class="section-subnav" aria-label="Capítulos do Manual da Marca">
     <div class="section-subnav-inner">
       <a class="subnav-link is-active" href="#estrategia">01. Estratégia</a>
-      <a class="subnav-link" href="#marca-dsan">02. Marca &amp; Unidades</a>
+      <a class="subnav-link" href="#marca-dsan">02. Marca</a>
       <a class="subnav-link" href="#produtos">03. Produtos</a>
-      <a class="subnav-link" href="#cores">04. Cores &amp; Tokens</a>
+      <a class="subnav-link" href="#cores">04. Cores</a>
       <a class="subnav-link" href="#tipografia-ui">05. Tipografia &amp; UI</a>
-      <a class="subnav-link" href="#provas-reais">06. Provas Reais</a>
-      <a class="subnav-link" href="#regras">07. Regras de Uso</a>
+      <a class="subnav-link" href="#temas">06. Claro &amp; Escuro</a>
+      <a class="subnav-link" href="#provas-reais">07. Provas Reais</a>
+      <a class="subnav-link" href="#regras">08. Regras</a>
     </div>
   </nav>
 
@@ -833,13 +834,200 @@
     </section>
 
     <!-- ======================================================================
-         06. PROVAS REAIS DE APLICAÇÃO (ABAS INTERATIVAS)
+         06. TEMA CLARO & TEMA ESCURO (COMPARADOR REAL VIA DATA-THEME)
          ====================================================================== -->
-    <section id="provas-reais" class="brand-section" aria-labelledby="sec-06-title">
+    <section id="temas" class="brand-section" aria-labelledby="sec-06-temas-title">
       <div class="section-header">
         <div>
-          <span class="section-num">06 · TESTES E APLICAÇÕES REAIS</span>
-          <h2 id="sec-06-title" class="section-title">Provas Práticas: Novo InspeSAN, App Shell GeoSAN/Hub &amp; Relatório PDF</h2>
+          <span class="section-num">06 · MODOS DE SUPERFÍCIE (LIGHT &amp; DARK)</span>
+          <h2 id="sec-06-temas-title" class="section-title">Tema Claro (Padrão) &amp; Tema Escuro (Opcional Desktop)</h2>
+          <p class="section-desc">
+            O <strong>Tema Claro</strong> permanece como padrão oficial da DSAN (obrigatório em relatórios PDF e recomendado em campo sob sol no <em>InspeSAN</em>). O <strong>Tema Escuro</strong> (<code>data-theme="dark"</code> em <code>tokens.css</code>) é opcional para sessões prolongadas em escritório no <em>GeoSAN</em>, <em>Indicadores</em> e futuro <em>Hub DSAN</em> — construído sobre a própria escala <em>Navy</em> (sem preto <code>#000000</code> chapado) e com cores semânticas recalibradas para contraste WCAG.
+          </p>
+        </div>
+      </div>
+
+      <!-- Comparador Lado a Lado usando exatamente os mesmos componentes + data-theme -->
+      <div class="grid-2">
+        <!-- LADO A: TEMA CLARO -->
+        <div class="theme-preview-shell" data-theme="light">
+          <div class="app-frame-topbar" style="min-block-size: 3rem;">
+            <div class="app-frame-brand">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+              <span style="font-weight: 700; font-size: 0.9375rem;">Geo<span style="color: #60A5FA;">SAN</span></span>
+              <span style="color: #475569;">|</span>
+              <span class="mono" style="font-size: 0.7rem; color: #94A3B8;">TEMA CLARO · PADRÃO</span>
+            </div>
+            <span class="badge-version">Campo &amp; Geral</span>
+          </div>
+
+          <div class="theme-preview-body">
+            <div class="kpi-row" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="kpi-box" style="padding: 0.85rem;">
+                <div class="kpi-label">Instalações Vistoriadas</div>
+                <div class="kpi-val" style="font-size: 1.3rem;">3.472</div>
+                <span class="badge badge-ok" style="margin-block-start: 0.3rem;">✓ 91,4% Operantes</span>
+              </div>
+              <div class="kpi-box" style="padding: 0.85rem;">
+                <div class="kpi-label">Bens com Divergência</div>
+                <div class="kpi-val" style="font-size: 1.3rem;">128</div>
+                <span class="badge badge-warn" style="margin-block-start: 0.3rem;">! Revisão CSAN</span>
+              </div>
+            </div>
+
+            <div class="theme-preview-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                <strong style="font-size: 0.875rem;">Ativo PE-VITA-0398</strong>
+                <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                  <span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA</span>
+                  <span class="badge badge-ses"><span class="badge-dot" aria-hidden="true"></span>SES</span>
+                  <span class="badge badge-danger">✕ Crítico</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="theme-light-select">Filtro Rápido de Operador</label>
+                <select id="theme-light-select" class="field-control" style="min-block-size: 2.35rem; font-size: 0.85rem;">
+                  <option>MRAE-I · VITA (Sertão)</option>
+                  <option>MRAE-II · AQUA (RMR–Pajeú)</option>
+                  <option>Saneamento Rural · GERU</option>
+                </select>
+              </div>
+
+              <div class="dsan-callout" style="padding: 0.75rem 0.9rem;">
+                <div class="dsan-callout-title" style="font-size: 0.8125rem;">Superfície Informativa Clara</div>
+                <p style="font-size: 0.78rem; color: var(--dsan-text-secondary);">
+                  Máxima legibilidade sob sol forte em campo e impressão fiel em PDF.
+                </p>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-primary" style="flex: 1; min-block-size: 2.25rem; font-size: 0.8125rem;">Aplicar Filtros</button>
+                <button type="button" class="btn btn-secondary" style="min-block-size: 2.25rem; font-size: 0.8125rem;">Limpar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LADO B: TEMA ESCURO (MESMOS COMPONENTES, APENAS data-theme="dark") -->
+        <div class="theme-preview-shell" data-theme="dark">
+          <div class="app-frame-topbar" style="min-block-size: 3rem;">
+            <div class="app-frame-brand">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#sym-geosan"></use></svg>
+              <span style="font-weight: 700; font-size: 0.9375rem;">Geo<span style="color: #60A5FA;">SAN</span></span>
+              <span style="color: #475569;">|</span>
+              <span class="mono" style="font-size: 0.7rem; color: #94A3B8;">TEMA ESCURO · OPCIONAL</span>
+            </div>
+            <span class="badge-version">Análise Desktop</span>
+          </div>
+
+          <div class="theme-preview-body">
+            <div class="kpi-row" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="kpi-box" style="padding: 0.85rem;">
+                <div class="kpi-label">Instalações Vistoriadas</div>
+                <div class="kpi-val" style="font-size: 1.3rem;">3.472</div>
+                <span class="badge badge-ok" style="margin-block-start: 0.3rem;">✓ 91,4% Operantes</span>
+              </div>
+              <div class="kpi-box" style="padding: 0.85rem;">
+                <div class="kpi-label">Bens com Divergência</div>
+                <div class="kpi-val" style="font-size: 1.3rem;">128</div>
+                <span class="badge badge-warn" style="margin-block-start: 0.3rem;">! Revisão CSAN</span>
+              </div>
+            </div>
+
+            <div class="theme-preview-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+                <strong style="font-size: 0.875rem;">Ativo PE-VITA-0398</strong>
+                <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                  <span class="badge badge-saa"><span class="badge-dot" aria-hidden="true"></span>SAA</span>
+                  <span class="badge badge-ses"><span class="badge-dot" aria-hidden="true"></span>SES</span>
+                  <span class="badge badge-danger">✕ Crítico</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="theme-dark-select">Filtro Rápido de Operador</label>
+                <select id="theme-dark-select" class="field-control" style="min-block-size: 2.35rem; font-size: 0.85rem;">
+                  <option>MRAE-I · VITA (Sertão)</option>
+                  <option>MRAE-II · AQUA (RMR–Pajeú)</option>
+                  <option>Saneamento Rural · GERU</option>
+                </select>
+              </div>
+
+              <div class="dsan-callout" style="padding: 0.75rem 0.9rem;">
+                <div class="dsan-callout-title" style="font-size: 0.8125rem;">Superfície Informativa Navy</div>
+                <p style="font-size: 0.78rem; color: var(--dsan-text-secondary);">
+                  Mesmo código HTML/CSS: basta ativar <code>data-theme="dark"</code> para recalibrar superfícies e contrastes.
+                </p>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-primary" style="flex: 1; min-block-size: 2.25rem; font-size: 0.8125rem;">Aplicar Filtros</button>
+                <button type="button" class="btn btn-secondary" style="min-block-size: 2.25rem; font-size: 0.8125rem;">Limpar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela de Equivalência de Tokens Claro vs. Escuro -->
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div tabindex="0" role="region" aria-labelledby="theme-tokens-caption" class="table-wrapper" style="border: none; border-radius: 0;">
+          <table class="dsan-table is-theme-table">
+            <caption id="theme-tokens-caption">Equivalência Oficial de Tokens (Light Padrão → Dark Opcional em tokens.css)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Token CSS</th>
+                <th scope="col">Papel na Interface</th>
+                <th scope="col">Tema Claro (Padrão)</th>
+                <th scope="col">Tema Escuro (data-theme="dark")</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">--dsan-bg</th>
+                <td>Fundo geral da aplicação</td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#F8FAFC;"></span>#F8FAFC</span></td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#081320;"></span>#081320 (Navy Canvas)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">--dsan-surface</th>
+                <td>Cards, modais e gavetas</td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#FFFFFF;"></span>#FFFFFF</span></td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#0E1E32;"></span>#0E1E32 (Navy Surface)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">--dsan-saa</th>
+                <td>SAA — Abastecimento de Água</td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#1D6FB8;"></span>#1D6FB8</span></td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#60A5FA;"></span>#60A5FA (Azul Luminoso)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">--dsan-ses</th>
+                <td>SES — Esgotamento Sanitário</td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#795548;"></span>#795548</span></td>
+                <td><span class="theme-token-chip"><span class="theme-token-dot" style="background:#D1A99A;"></span>#D1A99A (Terracota Clara)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">--dsan-status-ok / warn / danger</th>
+                <td>Status de vistoria e operação</td>
+                <td><span class="mono">#15803D · #B45309 · #DC2626</span></td>
+                <td><span class="mono">#4ADE80 · #FBBF24 · #F87171</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         07. PROVAS REAIS DE APLICAÇÃO (ABAS INTERATIVAS)
+         ====================================================================== -->
+    <section id="provas-reais" class="brand-section" aria-labelledby="sec-07-title">
+      <div class="section-header">
+        <div>
+          <span class="section-num">07 · TESTES E APLICAÇÕES REAIS</span>
+          <h2 id="sec-07-title" class="section-title">Provas Práticas: Novo InspeSAN, App Shell GeoSAN/Hub &amp; Relatório PDF</h2>
           <p class="section-desc">
             Validação do sistema visual nos três cenários prioritários da diretoria. Navegue pelas abas abaixo para interagir com cada aplicação.
           </p>
@@ -1212,13 +1400,13 @@
     </section>
 
     <!-- ======================================================================
-         07. MANUAL DE REGRAS DE USO (PERMITIDO VS. PROIBIDO)
+         08. MANUAL DE REGRAS DE USO (PERMITIDO VS. PROIBIDO)
          ====================================================================== -->
-    <section id="regras" class="brand-section" aria-labelledby="sec-07-title">
+    <section id="regras" class="brand-section" aria-labelledby="sec-08-title">
       <div class="section-header">
         <div>
-          <span class="section-num">07 · GOVERNANÇA VISUAL &amp; REGRAS DE USO</span>
-          <h2 id="sec-07-title" class="section-title">Boas Práticas e Usos Proibidos nas Soluções da DSAN</h2>
+          <span class="section-num">08 · GOVERNANÇA VISUAL &amp; REGRAS DE USO</span>
+          <h2 id="sec-08-title" class="section-title">Boas Práticas e Usos Proibidos nas Soluções da DSAN</h2>
           <p class="section-desc">
             Checklist rápido de revisão visual para qualquer nova tela, dashboard ou relatório desenvolvido pelas equipes da DSAN.
           </p>

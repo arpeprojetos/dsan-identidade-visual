@@ -51,6 +51,7 @@
   --dsan-saa-border: #93C5FD;
 
   --dsan-ses: #795548;           /* CMYK(35, 55, 62, 30) — SES: Esgotamento Sanitário */
+  --dsan-ses-text: #5D4037;
   --dsan-ses-soft: #F6F1EE;
   --dsan-ses-bg: #F6F1EE;
   --dsan-ses-border: #D7CCC8;
@@ -122,10 +123,88 @@
   --radius: var(--dsan-radius-md);
 }
 
+/* ============================================================================
+ * 7. TEMA ESCURO OFICIAL (OPCIONAL PARA ANÁLISE DESKTOP — GEOSAN / INDICADORES)
+ * Ative com data-theme="dark" no elemento raiz ou em um container isolado.
+ * Regra: Nunca usar em PDFs/impressão e evitar como padrão em campo sob sol.
+ * ============================================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Superfícies derivadas da escala Navy DSAN (sem preto #000000 chapado) */
+  --dsan-bg: #081320;
+  --dsan-surface: #0E1E32;
+  --dsan-surface-muted: #142840;
+  --dsan-surface-subtle: #1D3554;
+  --dsan-border: #1E3652;
+  --dsan-border-strong: #2E4B6E;
+
+  /* Textos de alto contraste sobre Navy */
+  --dsan-text: #F1F5F9;
+  --dsan-text-secondary: #CBD5E1;
+  --dsan-text-muted: #94A3B8;
+
+  /* Marca institucional calibrada para fundo escuro */
+  --dsan-brand-deep: #93C5FD;
+  --dsan-brand: #2578C7;
+  --dsan-brand-hover: #3187D8;
+  --dsan-brand-active: #1D6FB8;
+  --dsan-brand-soft: rgba(59, 130, 246, 0.14);
+  --dsan-brand-muted: rgba(59, 130, 246, 0.24);
+  --dsan-brand-border: rgba(96, 165, 250, 0.38);
+  --dsan-focus-ring: rgba(96, 165, 250, 0.35);
+
+  /* Semântica do Saneamento calibrada para contraste AA/AAA no escuro */
+  --dsan-saa: #60A5FA;
+  --dsan-saa-soft: rgba(96, 165, 250, 0.15);
+  --dsan-saa-border: rgba(96, 165, 250, 0.38);
+
+  --dsan-ses: #D1A99A;
+  --dsan-ses-text: #EAD2C8;
+  --dsan-ses-soft: rgba(209, 169, 154, 0.15);
+  --dsan-ses-bg: rgba(209, 169, 154, 0.15);
+  --dsan-ses-border: rgba(209, 169, 154, 0.38);
+
+  --dsan-op-aqua: #2DD4BF;
+  --dsan-op-aqua-soft: rgba(45, 212, 191, 0.14);
+  --dsan-op-vita: #818CF8;
+  --dsan-op-vita-soft: rgba(129, 140, 248, 0.16);
+  --dsan-op-compesa: #38BDF8;
+  --dsan-op-compesa-soft: rgba(56, 189, 248, 0.14);
+  --dsan-op-rural: #A3E635;
+  --dsan-op-rural-soft: rgba(163, 230, 53, 0.14);
+
+  /* Status calibrados para fundo escuro */
+  --dsan-status-ok: #4ADE80;
+  --dsan-status-ok-bg: rgba(74, 222, 128, 0.14);
+  --dsan-status-ok-border: rgba(74, 222, 128, 0.36);
+
+  --dsan-status-warn: #FBBF24;
+  --dsan-status-warn-accent: #F59E0B;
+  --dsan-status-warn-bg: rgba(251, 191, 36, 0.14);
+  --dsan-status-warn-border: rgba(251, 191, 36, 0.36);
+
+  --dsan-status-danger: #F87171;
+  --dsan-status-danger-bg: rgba(248, 113, 113, 0.14);
+  --dsan-status-danger-border: rgba(248, 113, 113, 0.36);
+
+  --dsan-status-pending: #CBD5E1;
+  --dsan-status-pending-bg: rgba(148, 163, 184, 0.16);
+  --dsan-status-pending-border: rgba(148, 163, 184, 0.32);
+
+  --dsan-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --dsan-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --dsan-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
 /* Regras globais utilitárias para relatórios PDF / Impressão A4 */
 @media print {
-  :root {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
     --dsan-bg: #FFFFFF;
+    --dsan-surface: #FFFFFF;
+    --dsan-text: #0F172A;
     --dsan-shadow-xs: none;
     --dsan-shadow-sm: none;
     --dsan-shadow-md: none;
